@@ -8,6 +8,14 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: DATA_DIR
-        value: /data   # если подключите Render Disk (платно) — переписка переживёт перезапуски
+        value: /data        # если подключите Render Disk — база (аккаунты, подарки, баланс) переживёт перезапуски
       - key: ADMINS
-        value: ""      # через запятую: ваш @username, чтобы видеть вкладку «Админ»
+        value: ""           # ваш @username без @ (через запятую) — вкладка «Админ» и начисления в Кошельке
+      - key: TON_ADDRESS
+        value: ""           # ВАШ TON-кошелёк для приёма пополнений (без него пополнение TON отключено)
+      - key: STARS_PER_TON
+        value: "150"        # курс: 1 TON = 150 ★
+      - key: PREMIUM_TON
+        value: "20"         # цена Premium на 30 дней
+      - key: MARKET_FEE
+        value: "0.05"       # комиссия маркета 5%
