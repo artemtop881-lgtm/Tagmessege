@@ -7,8 +7,6 @@ services:
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
-      - key: BOT_TOKEN          # токен бота @Tagkod_bot — вставьте в Render → Environment (в файл НЕ писать!)
-        sync: false
       - key: BACKUP_CHAT_ID     # ваш Telegram ID (бот пришлёт его по команде /backupid) — сюда падают бэкапы базы
         sync: false
       - key: ADMINS             # ваш @username в Taggram без @ (вкладка «Админ»)

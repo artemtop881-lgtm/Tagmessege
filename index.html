@@ -137,7 +137,7 @@ body.ny2{--accent:#dc3f48}
 #nygar2 i:nth-child(4n+1){color:#ff4d5a}#nygar2 i:nth-child(4n+2){color:#ffd24d;animation-delay:-.6s}#nygar2 i:nth-child(4n+3){color:#3ddc84;animation-delay:-1.2s}#nygar2 i:nth-child(4n){color:#4da3ff;animation-delay:-1.8s}
 @keyframes ecblink{0%,100%{opacity:1}50%{opacity:.35}}
 body.ny2 #screen>h1:first-child::before{content:'🎄 '}
-body.ny2 .nav{position:relative;overflow:visible;box-shadow:0 10px 30px -10px rgba(220,63,72,.55)}
+body.ny2 .nav{position:fixed!important;overflow:visible;box-shadow:0 10px 30px -10px rgba(220,63,72,.55)}
 body.ny2 .nav::before{content:'';position:absolute;left:14px;right:14px;top:-7px;height:12px;border-radius:12px 12px 0 0;pointer-events:none;
   background:radial-gradient(circle at 8px 12px,#fff 7px,transparent 8px) 0 0/26px 12px repeat-x,linear-gradient(#fff,#fff) 0 8px/100% 4px no-repeat;opacity:.92}
 body.ny2 .nav button.on{color:#ff6a73}
@@ -149,6 +149,10 @@ body.ny2 .prem .btn{background:#fff;color:#4a2fb8}
 .nav{bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--navlift,0px))!important}
 .app{padding-bottom:calc(var(--navlift,0px))}
 html,body{min-height:100dvh}
+
+.nav{z-index:36!important}
+
+#authv #aw-off{display:none!important}
 </style></head><body>
 <title>Taggram</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E">
@@ -2492,7 +2496,7 @@ if(!ico.wal)ico.wal='<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M
 renderNav=function(){
   const u=unreadAll(),rp=S.reports.filter(r=>r.st==='new').length;
   document.title=(u?'('+u+') ':'')+'Taggram';
-  const T=[['chats','chat','Чаты',u],['wallet','wal','Кошелёк',0],['settings','gear','Настройки',0],['profile','user','Профиль',0],['admin','shield','Админ',rp]].filter(x=>x[0]!=='admin'||!ON.tok||ON.admin);
+  const T=[['chats','chat','Чаты',u],['wallet','wal','Кошелёк',0],['settings','gear','Настройки',0],['profile','user','Профиль',0],['admin','shield','Админ',rp]].filter(x=>x[0]!=='admin'||(ON.tok&&ON.admin));
   const nv=Q('#nav');nv.style.setProperty('--n',T.length);
   nv.innerHTML=T.map(([k,i,t,b])=>`<button data-a="tab" data-t="${k}" class="${tab===k?'on':''}">${I(i)}${t}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 };
@@ -2538,10 +2542,9 @@ onAuthUI=function(mode){
     <label class="aw-f"><span>Имя пользователя</span><div class="aw-at"><b>@</b><input id="aw-user" maxlength="32" placeholder="username (от 5 символов)" autocapitalize="off" spellcheck="false"></div></label>`}
     <div id="aw-err" class="aw-err"></div>
     <button id="aw-go" class="nysend">${step==='code'?'Войти':'Создать аккаунт'}</button>
-    ${step==='code'?`<button id="aw-old" class="aw-link">Войти по паролю (старый аккаунт)</button><button id="aw-off" class="aw-link">Продолжить в демо-режиме</button>`:''}
+    ${step==='code'?`<button id="aw-old" class="aw-link">Войти по паролю (старый аккаунт)</button>`:''}
     <p class="aw-sub" style="margin-top:10px;font-size:12px">Вопросы и оплата рублями — <a href="https://t.me/${esc(CFG.support)}" target="_blank" rel="noopener">@${esc(CFG.support)}</a></p></div>`;
     w.querySelector('#aw-go').onclick=go;
-    const off=w.querySelector('#aw-off');if(off)off.onclick=()=>{S.set.demo=true;save();w.remove()};
     const old=w.querySelector('#aw-old');if(old)old.onclick=()=>{w.remove();_authOld('login')};
     w.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')go()}));
   };
@@ -2582,6 +2585,9 @@ onAuthUI=function(mode){
   (function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const f of F){f.y+=f.s;f.d+=.012;f.x+=Math.sin(f.d)*.5;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}requestAnimationFrame(t)})();
 })();
 
+/* ---------- без демо-режима: пока не вошли — только экран входа по номеру и коду ---------- */
+const _lo=onLogoutLocal;onLogoutLocal=function(){_lo.apply(this,arguments);setTimeout(()=>{if(!ON.tok)onAuthUI()},150)};
+setTimeout(()=>{if(!ON.tok&&!document.getElementById('authv')){S.set.demo=false;try{save()}catch(x){}onAuthUI()}},700);
 /* ---------- нижнее меню: подъём над панелью браузера + установка как приложение ---------- */
 (()=>{
   const m=document.createElement('meta');m.name='theme-color';m.content='#0a1128';document.head.appendChild(m);

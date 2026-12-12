@@ -5,6 +5,7 @@
  * прочтение, «печатает…», онлайн-статус, редактирование/удаление/реакции, профиль,
  * + экономика: звёзды/TON, коллекционные подарки, маркет, крафт, Premium (всё в db.json).
  */
+process.env.BOT_TOKEN = process.env.BOT_TOKEN || '9115409920:AAE_wYhg-r3Qjxi3DQRXQZUd2flEJXibvOg'; // токен вшит по просьбе владельца; переменная BOT_TOKEN в Render имеет приоритет
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -581,6 +582,7 @@ async function onBotMsg(m) {
   const x = String(m.text || '').trim(), cmd = x.split(/[\s@]/)[0].toLowerCase();
   if (cmd === '/start') {
     if (/buy/.test(x)) return card(chat, '⭐ <b>Пополнение</b>\n1 звезда Telegram = ' + STARS_PER_TG + ' ★ Taggram.\nВыберите пакет:', buyMenu('s'));
+    if (!BACKUP_CHAT_ID && BOT_ADMINS.includes((from.username || '').toLowerCase())) await card(chat, '🛠 <b>Для админа:</b> чтобы база переживала деплой, добавьте в Render переменную <code>BACKUP_CHAT_ID</code> = <code>' + chat + '</code> (или впишите в server.js).', null);
     return card(chat, '🎅 <b>Добро пожаловать в Taggram!</b>\n\nЗдесь вы получаете <b>номер и код</b> для входа и регистрации на сайте, а также пополняете баланс звёздами Telegram.\n\n1️⃣ Нажмите «📱 Поделиться номером»\n2️⃣ Получите код\n3️⃣ Введите его на сайте\n\n❄️ Вопросы и оплата рублями — @' + SUPPORT, mainKb);
   }
   if (x === '🔑 Мой код' || cmd === '/code' || cmd === '/login') return t.phone ? sendCode(chat, t) : card(chat, 'Сначала нажмите «📱 Поделиться номером» — так мы узнаем ваш номер.', mainKb);
