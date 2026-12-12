@@ -2585,6 +2585,8 @@ onAuthUI=function(mode){
   (function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const f of F){f.y+=f.s;f.d+=.012;f.x+=Math.sin(f.d)*.5;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}requestAnimationFrame(t)})();
 })();
 
+/* одноразовый сброс старого входа/демо-состояния после обновления до v7 */
+if(localStorage.getItem('tg.v')!=='7'){localStorage.setItem('tg.v','7');if(ON.tok||(S.set&&S.set.demo)){try{ON.tok='';localStorage.removeItem('tg.tok');S.set.demo=false;save()}catch(x){}try{onLogoutLocal()}catch(x){}}}
 /* ---------- без демо-режима: пока не вошли — только экран входа по номеру и коду ---------- */
 const _lo=onLogoutLocal;onLogoutLocal=function(){_lo.apply(this,arguments);setTimeout(()=>{if(!ON.tok)onAuthUI()},150)};
 setTimeout(()=>{if(!ON.tok&&!document.getElementById('authv')){S.set.demo=false;try{save()}catch(x){}onAuthUI()}},700);
