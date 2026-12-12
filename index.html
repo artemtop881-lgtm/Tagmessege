@@ -150,9 +150,80 @@ body.ny2 .prem .btn{background:#fff;color:#4a2fb8}
 .app{padding-bottom:calc(var(--navlift,0px))}
 html,body{min-height:100dvh}
 
-.nav{z-index:36!important}
 
 #authv #aw-off{display:none!important}
+
+/* строка ввода: выше, красивее, с анимацией */
+.comp{padding-bottom:calc(14px + var(--complift,12px) + var(--navlift,0px))!important;padding-top:10px;animation:compin .4s cubic-bezier(.2,1.2,.4,1) backwards}
+.comp textarea{border-radius:26px!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.16)!important;transition:box-shadow .25s,border-color .25s,background .25s}
+.comp textarea:focus{border-color:#ff6a73!important;background:rgba(255,255,255,.13)!important;box-shadow:0 0 0 3px rgba(229,72,77,.22),0 10px 26px -10px rgba(229,72,77,.7)!important}
+.comp .ib.go{background:linear-gradient(135deg,#ff6a73,#c8283a)!important;color:#fff!important;transition:transform .18s cubic-bezier(.2,1.6,.4,1);animation:gopulse 3s ease-in-out infinite}
+.comp .ib.go:active{transform:scale(.82) rotate(-14deg)}
+.comp .ib{transition:transform .15s}.comp .ib:active{transform:scale(.88)}
+@keyframes compin{from{opacity:0;transform:translateY(24px)}}
+@keyframes gopulse{0%,100%{box-shadow:0 9px 18px -6px rgba(229,72,77,.7)}50%{box-shadow:0 9px 26px -4px rgba(255,106,115,.95)}}
+.msgs .m:last-child{animation:msgin .32s cubic-bezier(.2,1.3,.4,1) backwards}
+.msgs .m.me:last-child{transform-origin:100% 100%}.msgs .m:not(.me):last-child{transform-origin:0 100%}
+@keyframes msgin{from{opacity:0;transform:translateY(12px) scale(.9)}}
+.nav button{transition:transform .2s cubic-bezier(.2,1.6,.4,1),color .2s}.nav button:active{transform:scale(.88)}
+.nav button.on svg{animation:navpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes navpop{0%{transform:scale(.7) rotate(-12deg)}100%{transform:none}}
+.row{transition:background .15s,transform .15s}.row:active{transform:scale(.97)}
+#screen>*{animation:scrin .35s ease-out backwards}#screen>*:nth-child(2){animation-delay:.05s}#screen>*:nth-child(3){animation-delay:.1s}#screen>*:nth-child(4){animation-delay:.15s}
+@keyframes scrin{from{opacity:0;transform:translateY(10px)}}
+.btn:active{transform:scale(.96)}
+/* мелодии и звуки */
+.mtr,.snd{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mpb{flex:none;width:42px;height:42px;border-radius:21px;background:linear-gradient(135deg,#ff6a73,#c8283a);color:#fff;font-size:16px;display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(229,72,77,.8);transition:transform .15s}
+.mpb:active{transform:scale(.88)}.mpb.playing{animation:gopulse 1.2s ease-in-out infinite}
+.mi{flex:1;min-width:0}.mi b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar{height:4px;border-radius:2px;background:var(--surface2);margin-top:6px;overflow:hidden}.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6a73,#ffd24d);transition:width .3s linear}
+.mic{flex:none;width:36px;height:36px;border-radius:12px;background:var(--surface2);font-size:16px;color:var(--fg)}
+.snd .sn{flex:1;text-align:left;padding:10px 12px;border-radius:14px;color:var(--fg);font:600 15px var(--font-d)}.snd.on .sn{background:var(--surface2);color:#ff6a73}
+
+/* ===== сообщения-капсулы ===== */
+.msgs .m{border-radius:26px!important;padding:10px 17px 7px!important;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05))!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.msgs .m.me:not(.gift){background:linear-gradient(135deg,#ff6a73,#c8283a 70%,#8e1d2b)!important;border-color:rgba(255,255,255,.22);color:#fff;
+  box-shadow:0 10px 22px -10px rgba(229,72,77,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.msgs .m.me{border-bottom-right-radius:26px!important}.msgs .m:not(.me){border-bottom-left-radius:26px!important}
+.msgs .m.gift.tgm{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.m .vo{border-radius:22px}
+/* общая красота */
+.card{border-radius:24px!important;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn{border-radius:18px;font-weight:700;transition:transform .15s,box-shadow .2s}.btn:not(.ghost):not(.bd){box-shadow:0 10px 22px -12px rgba(229,72,77,.9)}
+.row{border-radius:22px}.row:hover{background:rgba(255,255,255,.04)}
+h1{letter-spacing:.3px}
+.tgtop{position:relative}.tgmus{position:absolute;right:2px;top:2px;width:40px;height:40px;border-radius:20px;background:var(--surface2);font-size:19px;animation:ecpop .5s backwards}
+/* истории */
+.stories .ring{position:relative}.stories .ring .plus{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:10px;background:#e5484d;color:#fff;display:grid;place-items:center;font-size:14px;border:2px solid var(--bg)}
+.stories .ring:not(.add) .plus{display:none}
+.stories .ring:not(.seen):not(.add){background:conic-gradient(#ff6a73,#ffd24d,#3ddc84,#4da3ff,#ff6a73);animation:ecrot2 6s linear infinite}
+@keyframes ecrot2{to{filter:hue-rotate(360deg)}}
+.stv{position:fixed;inset:0;z-index:60;background:#000;color:#fff;animation:ecpop .25s}
+.stv .stbg{position:absolute;inset:0}.stv .stbg img{width:100%;height:100%;object-fit:cover}
+.stv .stbars{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:4px;z-index:3}
+.stv .stbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}.stv .stbars b{display:block;height:100%;background:#fff}
+.stv .sthead{position:absolute;left:12px;right:12px;top:calc(24px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;z-index:4}
+.stv .sthead small{display:block;opacity:.75}.stv .sthead button{width:40px;height:40px;border-radius:20px;background:rgba(0,0,0,.35);color:#fff;font-size:16px}
+.stv .stbody{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:90px 26px;text-align:center;z-index:2;pointer-events:none}
+.stv .ste.big{font-size:86px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));animation:ecfloat 3.6s ease-in-out infinite}
+.stv .stt{font-weight:800;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.45);white-space:pre-wrap;word-break:break-word}
+.stz{position:absolute;top:80px;bottom:60px;width:40%;z-index:3}.stz.l{left:0}.stz.r{right:0}
+.stviews{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;z-index:4;opacity:.9}
+.stp{position:relative;height:230px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;margin-bottom:10px}
+.stp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stp>*{position:relative}.stp img{position:absolute}
+.stp .ste{font-size:52px}.stp .stt{font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.4);white-space:pre-wrap;word-break:break-word}
+.stpre{display:flex;gap:8px;overflow-x:auto;margin:8px 0}.stpre button{flex:none;width:38px;height:38px;border-radius:19px;border:2px solid rgba(255,255,255,.4)}
+.strow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px}.strow label{display:flex;gap:6px;align-items:center}.strow input[type=color]{width:34px;height:30px;border:0;background:none;padding:0}
+.emgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.emgrid button{width:40px;height:40px;border-radius:14px;background:var(--surface2);font-size:22px;transition:transform .15s}.emgrid button:active{transform:scale(.85)}.emgrid button.on{background:#ff6a73}
+/* мини-плеер */
+#minip{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px) + var(--navlift,0px));z-index:28;display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:26px;
+  background:rgba(20,26,50,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15);box-shadow:0 14px 30px -12px rgba(0,0,0,.8);animation:ecpop .3s}
+#minip.on{display:flex}body:has(#chat.open) #minip{display:none!important}
+#minip .mi small{display:block;opacity:.7;font-size:12px}
+.mi small{display:block}
 </style></head><body>
 <title>Taggram</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E">
@@ -1092,7 +1163,7 @@ function settingsView(){
   const head=t=>`<div class="ah"><button class="ib" data-a="setp" data-k="" aria-label="Назад">${I('back')}</button><h1 style="margin:0">${t}</h1></div>`;
   const bl=S.chats.filter(c=>c.blocked).length;
   const P={
-   account:()=>head('Аккаунт и сервер')+onAccountHTML(),
+   account:()=>head('Аккаунт')+onAccountHTML(),
    fx:()=>head('Анимации и эффекты')+fxHTML(tg),
    notif:()=>head('Уведомления и звуки')+`<div class="card"><h2>Уведомления о сообщениях</h2>${tg('notif','Личные чаты','Показывать уведомления',1)}${tg('nGroups','Группы','',1)}${tg('nChannels','Каналы','',1)}${tg('nPreview','Показывать текст','Превью сообщения в уведомлении',1)}</div>
     <div class="card"><h2>Звук</h2>${tg('sound','Звук в приложении','',1)}${tg('vibrate','Вибрация','',1)}${op('tone')}</div>
@@ -1120,7 +1191,7 @@ function settingsView(){
   return`<h1>Настройки</h1>
   <button class="card row" data-a="edit" style="width:100%;text-align:left">${av(m,64)}<div class="mid"><div class="t"><span style="font:700 19px var(--font-d)">${esc(m.name+(m.last?' '+m.last:''))}</span>${VER}</div><div class="s">${s.hidePhone?'номер скрыт':esc(m.phone||'')} · @${esc(m.user)}</div></div>${I('pen')}</button>
   <div class="card" style="padding:8px 16px">${go('','user','Мой профиль').replace('data-a="setp" data-k=""','data-a="tab" data-t="profile"')}<button class="set act tgr" data-a="photo">${TI('cam')}<span>Изменить фото</span></button>${m.photo?`<button class="set act tgr bad" data-a="delphoto">${TI('trash')}<span>Удалить фото</span></button>`:''}<button class="set act tgr" data-a="open" data-id="saved">${TI('bm')}<span>Избранное</span></button>${go('devices','eye','Устройства')}${go('folders','arch','Папки с чатами')}</div>
-  <div class="card" style="padding:8px 16px">${go('account','user','Аккаунт и сервер',onAccSub())}${go('fx','star','Анимации и эффекты')}${go('notif','mega','Уведомления и звуки')}${go('priv','shield','Конфиденциальность')}${go('data','dl','Данные и память')}${go('look','star','Оформление',THEMES.find(t=>t.k===s.theme)?.n)}${go('power','bot','Энергосбережение',ov('power'))}${go('lang','search','Язык',ov('lang'))}</div>
+  <div class="card" style="padding:8px 16px">${go('account','user','Аккаунт',onAccSub())}${go('fx','star','Анимации и эффекты')}${go('notif','mega','Уведомления и звуки')}${go('priv','shield','Конфиденциальность')}${go('data','dl','Данные и память')}${go('look','star','Оформление',THEMES.find(t=>t.k===s.theme)?.n)}${go('power','bot','Энергосбережение',ov('power'))}${go('lang','search','Язык',ov('lang'))}</div>
   <div class="card" style="padding:8px 16px"><button class="set act tgr" data-a="topup">${TI('star')}<span>Мои звёзды<small>${S.stars} ★</small></span></button><button class="set act tgr" data-a="market">${TI('star')}<span>NFT-маркет<small>Покупка подарков у других</small></span></button><button class="set act tgr" data-a="cases">${TI('gift')}<span>Кейсы с подарками<small>Шанс выбить NFT</small></span></button><button class="set act tgr" data-a="tab" data-t="profile">${TI('gift')}<span>Мои подарки<small>${S.gifts.length} шт.</small></span></button></div>
   <div class="card" style="padding:8px 16px">${go('help','flag','Помощь')}</div>`;
 }
@@ -1606,7 +1677,7 @@ function onPeer(p){
 }
 function onMsg(m){
   const o={id:m.id,f:m.from===ON.me.id?'me':'th',ts:m.ts,rd:!!m.rd,r:onR(m.r),net:1};
-  for(const k of['t','g','gn','rep','fwd','ph','vo'])if(m[k]!==undefined)o[k]=m[k];
+  for(const k of['t','g','gn','rep','fwd','ph','vo','va','w'])if(m[k]!==undefined)o[k]=m[k];
   if(m.ed)o.ed=1;
   return o;
 }
@@ -1660,7 +1731,7 @@ function onFlush(){
 async function onSend(c,m){
   if(!ON.tok||!c.rid||m.sys)return;
   const b={to:c.rid,id:m.id};
-  for(const k of['t','g','gn','rep','fwd','ph','vo'])if(m[k]!==undefined&&m[k]!==null)b[k]=m[k];
+  for(const k of['t','g','gn','rep','fwd','ph','vo','va','w'])if(m[k]!==undefined&&m[k]!==null)b[k]=m[k];
   if(b.t===undefined&&!b.g&&!b.ph&&b.vo===undefined)b.t='';
   try{await onApi('/send',b);m.net=1;delete m.err}
   catch(e){m.err=1;if(e.net){ON.ok=false;toast('Нет связи — отправим, когда появится интернет')}else if(e.status===401){onLogoutLocal()}else toast(ERR[e.error]||'Не удалось отправить сообщение')}
@@ -1797,7 +1868,7 @@ async function onInit(){
 setTimeout(onInit,60);
 
 /* ---- страницы настроек ---- */
-const onAccSub=()=>ON.tok&&ON.me?'@'+ON.me.user:'демо-режим';
+const onAccSub=()=>ON.tok&&ON.me?'@'+ON.me.user:'';
 function onAccountHTML(){
   const on=!!ON.tok;
   return `<div class="card"><div class="accst ${on?(ON.ok?'ok':'wait'):'off'}"><i></i>${on?(ON.ok?'Подключено к серверу':'Подключаемся…'):'Демо-режим — без сервера'}</div>
@@ -2233,7 +2304,7 @@ async function refresh(){
   if(!ON.tok||!ON.me)return;
   try{
     const r=await api('/eco/me'),sig=JSON.stringify([r.stars,r.ton,r.prem,r.emo,r.pbg&&r.pbg.uid,r.items.map(i=>i.uid+(i.list?i.list.price:'')),r.tx[0]&&r.tx[0].ts]);
-    E.me=r;S.stars=r.stars;
+    E.me=r;S.stars=r.stars;ON.admin=!!r.admin;
     S.gifts=r.items.map(i=>({id:i.uid,g:i.g,from:i.from||'',ts:i.ts,nft:i}));
     if(sig!==E.sig){E.sig=sig;try{save()}catch(e){}if(!Q('#eov')||Q('#eov').hidden){if(!Q('#back.open')&&['profile','wallet'].includes(tab))render()}else ovRender()}
   }catch(e){}
@@ -2258,7 +2329,7 @@ function card(it,o){o=o||{};
   const c=`--c1:${esc(it.bd.c1)};--c2:${esc(it.bd.c2)}`;
   const tr=tier(it);
   return`<${o.tag||'div'} class="ec${o.mini?' mini':''}${o.big?' big':''}${o.sel?' sel':''}${tr?' t-'+tr[0]:''}" style="${c}${o.delay?';animation-delay:'+o.delay+'ms':''}" ${o.attrs||''}>${pat(it.sy)}${artFx(it)}${tr&&!o.mini?`<span class="ecb">${tr[1]}</span>`:''}${o.ck?'<span class="ck">✓</span>':''}<span class="ecr"><span>#${n0(it.num)}</span></span>${o.name?`<span class="ecn">${esc(gname(it.g))}</span>`:''}${o.price?`<span class="ecp">${o.price}</span>`:''}</${o.tag||'div'}>`}
-const rows=it=>`<div class="card" style="margin:12px 0;padding:6px 14px"><div class="kv"><b>${esc(it.md.n)} <small class="mute">· анимация</small></b><small>Модель · ${it.md.r}%</small></div><div class="kv"><b>${esc(it.bd.n)}</b><small>Фон · ${it.bd.r}%</small></div><div class="kv"><b>${esc(it.sy.e)} ${esc(it.sy.n)}</b><small>Узор · ${it.sy.r}%</small></div><div class="kv"><b>#${n0(it.num)}</b><small>Номер</small></div></div>`;
+const rows=it=>`<div class="card" style="margin:12px 0;padding:6px 14px"><div class="kv"><b>${esc(it.md.n)} <small class="mute">· анимация</small></b><small>Модель · ${it.md.r}%</small></div><div class="kv"><b>${esc(it.bd.n)}</b><small>Фон · ${it.bd.r}%</small></div><div class="kv"><b>${esc(it.sy.e)} ${esc(it.sy.n)}</b><small>Узор · ${it.sy.r}%</small></div><div class="kv"><b>#${n0(it.num)}</b><small>Номер в коллекции (уникальный)</small></div>${it.sn?`<div class="kv"><b>№ ${n0(it.sn)}</b><small>Серийный номер</small></div>`:''}</div>`;
 
 /* подмена старой NFT-карточки на серверную */
 const _nft=nftHTML;nftHTML=function(x,mini){return x&&x.nft&&x.nft.uid?card(x.nft,{mini:mini,tag:'div'}):_nft(x,mini)};
@@ -2358,7 +2429,7 @@ function itemSheet(it,mine){
   let btns='';
   if(own){
     btns=`<div class="btns" style="margin-top:10px"><button class="btn" style="flex:1" data-a="isend">Отправить</button>${l?`<button class="btn ghost" style="flex:1" data-a="iunlist">Снять с продажи</button>`:`<button class="btn ghost" style="flex:1" data-a="isell">Продать</button>`}</div>
-    <div class="btns" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-a="ibg">${E.me&&E.me.pbg&&E.me.pbg.uid===it.uid?'Снять с профиля':'На фон профиля'}</button><button class="btn ghost" style="flex:1" data-a="icraft">Крафт</button></div>`;
+    <div class="btns" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-a="ibg">${E.me&&E.me.pbg&&E.me.pbg.uid===it.uid?'Снять фон профиля':'На фон профиля'}</button><button class="btn ghost" style="flex:1" data-a="ipin">${UG.pins.includes(it.uid)?'Убрать из профиля':'В профиль'}</button></div><button class="btn ghost" style="width:100%;margin-top:8px" data-a="icraft">Крафт</button>`;
   }else if(l)btns=`<button class="btn" style="width:100%;margin-top:12px" data-a="ibuy">Купить за ${money(l.cur,l.price)}</button>`;
   sheet(`<div style="text-align:center">${card(it,{big:1})}<h3 style="margin:12px 0 2px">${esc(g)}</h3><div class="mute">${it.from?'От '+esc(it.from):'Коллекционный подарок'}${l?' · '+(own?'выставлен за ':'цена ')+money(l.cur,l.price):''}</div></div>${rows(it)}${btns}`);
 }
@@ -2376,7 +2447,7 @@ views.wallet=function(){
   <div class="prem"><h3>✨ Taggram Premium</h3><p>${prem?'Активен до '+until+'. Эмодзи-статус рядом с именем виден всем.':'Эмодзи-статус рядом с именем, значок и фон профиля. '+m.cfg.premiumTon+' грамм на 30 дней.'}</p>
     <button class="btn" data-a="wprem">${prem?'Продлить':'Купить'} · ${m.cfg.premiumTon} грамм</button> <button class="btn" data-a="wprem" data-pay="stars" style="background:rgba(255,255,255,.25);color:#fff">или ${n0(m.cfg.premiumStars)} ★</button>
     ${prem?`<div class="emo">${EMO.map(e=>`<button class="${m.emo===e?'on':''}" data-a="wemo" data-e="${e}">${e}</button>`).join('')}<button data-a="wemo" data-e="">✕</button></div>`:''}</div>
-  <div class="card"><div class="wact" style="margin:0;grid-template-columns:repeat(2,1fr)"><button data-a="market"><span>🛍</span>Маркет</button><button data-a="craft"><span>⚗️</span>Крафт</button></div>${ON.admin?'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="wadm">Админ: начисления, выводы, база</button>':''}</div>
+  <div class="card"><div class="wact" style="margin:0;grid-template-columns:repeat(2,1fr)"><button data-a="market"><span>🛍</span>Маркет</button><button data-a="craft"><span>⚗️</span>Крафт</button></div>${ON.admin?'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="wadm">Админ: выдача звёзд, админы, база</button>':''}</div>
   <div class="card"><h2 style="margin:0 0 6px">История</h2>${m.tx.length?m.tx.slice(0,25).map(x=>`<div class="tx"><span>${esc(x.t)}<br><small class="mute">${new Date(x.ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></span><b class="${x.s>0||x.ton>0?'p':x.s<0||x.ton<0?'m':''}">${x.s?(x.s>0?'+':'')+n0(x.s)+' ★':''}${x.ton?(x.ton>0?'+':'')+tonS(x.ton)+' 💎':''}</b></div>`).join(''):'<div class="empty" style="padding:12px">Пока пусто</div>'}</div>`;
 };
 const copy=t=>{try{navigator.clipboard.writeText(t);toast('Скопировано')}catch(e){toast(t)}};
@@ -2480,11 +2551,16 @@ Object.assign(A,{
     try{await api('/eco/premium',{pay:st?'stars':'ton'});try{nyBurst(innerWidth/2,innerHeight*.4)}catch(e){}toast('Premium активирован ✨');await refresh();render()}catch(e){bad(e)}},
   async wemo(d){try{await api('/eco/emoji',{emoji:d.e});toast(d.e?'Эмодзи-статус установлен':'Эмодзи-статус убран');await refresh();render()}catch(e){bad(e)}},
   async wadm(){
-    let w=[];try{w=(await api('/admin/withdraws')).list}catch(e){bad(e);return}
-    sheet(`<h3>Админ · деньги</h3><input class="ecoin" id="ga" placeholder="@username" autocomplete="off"><input class="ecoin" id="gs" inputmode="numeric" placeholder="Звёзды (+/−)" autocomplete="off"><input class="ecoin" id="gt" inputmode="decimal" placeholder="Грамм (+/−)" autocomplete="off"><input class="ecoin" id="gg" placeholder="id подарка (необязательно, напр. m_29)" autocomplete="off">
-    <button class="btn" style="width:100%" data-a="wadmgo">Начислить</button>
-    <h3 style="margin-top:16px">Заявки на вывод (${w.length})</h3>${w.map(x=>`<div class="ecocopy"><span style="flex:1">@${esc(x.user)} · ${tonS(x.ton)} грамм<br>${esc(x.address)}</span><button class="btn" style="padding:6px 12px" data-a="wadmdone" data-id="${esc(x.id)}">Готово</button></div>`).join('')||'<div class="mute">Нет заявок</div>'}
+    let w=[],ad={root:[],list:[],me:false};try{w=(await api('/admin/withdraws')).list;ad=await api('/admin/admins')}catch(x){bad(x);return}
+    sheet(`<h3>Админ · выдача</h3><input class="ecoin" id="ga" placeholder="@username" autocomplete="off"><input class="ecoin" id="gs" inputmode="numeric" placeholder="Звёзды ★ (можно с минусом)" autocomplete="off"><input class="ecoin" id="gt" inputmode="decimal" placeholder="Грамм (можно с минусом)" autocomplete="off"><input class="ecoin" id="gg" placeholder="id подарка (необязательно, напр. m_29)" autocomplete="off">
+    <button class="btn" style="width:100%" data-a="wadmgo">Выдать</button>
+    <h3 style="margin-top:18px">Админы</h3><div class="mute" style="font-size:13px">Главные: ${ad.root.length?ad.root.map(esc).join(', '):'—'}</div>
+    ${ad.list.map(n=>`<div class="ecocopy"><span style="flex:1">@${esc(n)}</span>${ad.me?`<button class="btn ghost" style="padding:6px 12px" data-a="wadmdel" data-u="${esc(n)}">Убрать</button>`:''}</div>`).join('')||'<div class="mute" style="margin:6px 0">Дополнительных админов нет</div>'}
+    <input class="ecoin" id="gnew" placeholder="@username нового админа" autocomplete="off"><button class="btn" style="width:100%" data-a="wadmadd">Сделать админом</button>
+    <h3 style="margin-top:18px">Заявки на вывод (${w.length})</h3>${w.map(x=>`<div class="ecocopy"><span style="flex:1">@${esc(x.user)} · ${tonS(x.ton)} грамм<br>${esc(x.address)}</span><button class="btn" style="padding:6px 12px" data-a="wadmdone" data-id="${esc(x.id)}">Готово</button></div>`).join('')||'<div class="mute">Нет заявок</div>'}
     <button class="btn ghost" style="width:100%;margin-top:14px" data-a="wexport">Скачать базу (db.json)</button>`)},
+  async wadmadd(){try{await api('/admin/admins',{user:Q('#gnew').value,on:true});toast('Админ добавлен');A.wadm()}catch(x){bad(x)}},
+  async wadmdel(d){try{await api('/admin/admins',{user:d.u,on:false});toast('Админ убран');A.wadm()}catch(x){bad(x)}},
   async wadmgo(){try{await api('/admin/grant',{user:Q('#ga').value,stars:Q('#gs').value,ton:(Q('#gt').value||'').replace(',','.'),gift:Q('#gg').value.trim()});toast('Начислено')}catch(e){bad(e)}},
   async wadmdone(d){try{await api('/admin/withdraw-done',{id:d.id});toast('Отмечено');A.wadm()}catch(e){bad(e)}},
   async wexport(){try{const r=await fetch(ON.base+'/api/admin/export',{headers:{Authorization:'Bearer '+ON.tok}});const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='db.json';a.click()}catch(e){toast('Не удалось скачать')}},
@@ -2590,6 +2666,224 @@ if(localStorage.getItem('tg.v')!=='7'){localStorage.setItem('tg.v','7');if(ON.to
 /* ---------- без демо-режима: пока не вошли — только экран входа по номеру и коду ---------- */
 const _lo=onLogoutLocal;onLogoutLocal=function(){_lo.apply(this,arguments);setTimeout(()=>{if(!ON.tok)onAuthUI()},150)};
 setTimeout(()=>{if(!ON.tok&&!document.getElementById('authv')){S.set.demo=false;try{save()}catch(x){}onAuthUI()}},700);
+/* ---------- звуки сообщений (можно выбрать и послушать в Настройках) ---------- */
+let AC2;const ac=()=>{AC2=AC2||new(window.AudioContext||window.webkitAudioContext)();if(AC2.state==='suspended')AC2.resume();return AC2};
+function note(f,t,d,type,v,f2){const c=ac(),T=c.currentTime+t,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v||.2,T+.012);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.05)}
+const SND={
+  bells:['🎄 Новогодний',()=>{[1046.5,1318.5,1568,2093].forEach((f,i)=>note(f,i*.09,.55,'sine',.16))}],
+  chime:['🔔 Колокольчик',()=>{note(1318.5,0,.5,'sine',.22);note(1760,.13,.7,'sine',.2)}],
+  drop:['💧 Капля',()=>{note(1100,0,.2,'sine',.3,380)}],
+  pop:['🫧 Поп',()=>{note(520,0,.09,'triangle',.3,980);note(1400,.07,.1,'sine',.12)}],
+  crystal:['✨ Кристалл',()=>{note(2093,0,.6,'sine',.12);note(2637,.08,.6,'sine',.1);note(3136,.16,.8,'sine',.08)}],
+  classic:['📳 Классика',()=>{note(880,0,.09,'square',.05)}]
+};
+beep=function(force){if(!force&&!S.set.sound)return;try{(SND[S.set.snd]||SND.bells)[1]()}catch(x){}};
+Object.assign(A,{
+  sndpick(d){S.set.snd=d.k;save();beep(true);render()},
+  sndplay(d){try{SND[d.k][1]()}catch(x){}}
+});
+
+/* ---------- мои мелодии: загрузка, список, проигрыватель ---------- */
+const AU=new Audio();AU.preload='none';
+let MU={tracks:[],feat:'',cur:'',loaded:false};
+const murl=id=>ON.base+'/api/music/file?id='+id+'&token='+encodeURIComponent(ON.tok);
+async function musLoad(){if(!ON.tok||!ON.me)return;try{const r=await api('/music');MU.tracks=r.tracks;MU.feat=r.feat;MU.loaded=true;if(tab==='profile'&&!Q('#back.open'))render()}catch(x){}}
+function mplay(id){
+  if(MU.cur===id){if(AU.paused)AU.play().catch(()=>{});else AU.pause();return}
+  MU.cur=id;AU.src=murl(id);AU.play().catch(()=>toast('Не удалось воспроизвести — формат не поддерживается'));
+}
+const mupd=()=>{document.querySelectorAll('[data-a="mplay"],[data-a="music"]').forEach(b=>{const on=(b.dataset.id||MU.feat)===MU.cur&&!AU.paused;b.classList.toggle('playing',on);if(b.classList.contains('mpb'))b.textContent=on?'⏸':'▶'});document.querySelectorAll('.music').forEach(m=>m.classList.toggle('paused',AU.paused))};
+['play','pause','ended'].forEach(n=>AU.addEventListener(n,mupd));
+AU.addEventListener('timeupdate',()=>{const i=document.querySelector('[data-mp="'+MU.cur+'"]');if(i&&AU.duration)i.style.width=(AU.currentTime/AU.duration*100)+'%'});
+AU.addEventListener('ended',()=>{const k=MU.tracks.findIndex(t=>t.id===MU.cur),n=MU.tracks[k+1];if(n)mplay(n.id)});
+Object.assign(A,{
+  mplay(d){mplay(d.id)},
+  music(){if(MU.feat)mplay(MU.feat);else toast('Добавьте мелодию в разделе «Мои мелодии» ниже')},
+  async mfeat(d){try{await api('/music/feature',{id:MU.feat===d.id?'':d.id});toast(MU.feat===d.id?'Убрано из профиля':'Мелодия поставлена в профиль');await musLoad()}catch(x){bad(x)}},
+  async mdel(d){try{await api('/music/del',{id:d.id});if(MU.cur===d.id){AU.pause();MU.cur=''}await musLoad()}catch(x){bad(x)}},
+  mseek(d){}
+});
+Object.assign(ERR,{bad_audio:'Нужен аудиофайл (mp3, m4a, ogg, wav)',audio_big:'Файл слишком большой (максимум 6 МБ)',music_limit:'Можно хранить до 20 мелодий',no_file:'Файл мелодии пропал — загрузите его заново'});
+document.addEventListener('change',async e=>{
+  const i=e.target;if(!i||i.id!=='mfile'||!i.files||!i.files[0])return;const f=i.files[0];i.value='';
+  if(f.size>6e6){toast(ERR.audio_big);return}
+  const ext=(f.name.split('.').pop()||'').toLowerCase(),mt=f.type||({mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',wav:'audio/wav',aac:'audio/aac',opus:'audio/ogg',flac:'audio/flac'}[ext]||'audio/mpeg');
+  toast('Загружаю…');
+  try{const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+    await api('/music',{title:f.name.replace(/\.[^.]+$/,'').slice(0,60),mime:mt,data});toast('Мелодия добавлена 🎵');await musLoad()}catch(x){bad(x)}
+});
+const mcard=()=>`<div class="card" id="mcard"><h2 style="margin:0 0 4px">🎵 Мои мелодии</h2><div class="mute" style="font-size:13px;margin-bottom:8px">Нажмите ▶ — играет прямо на сайте. ★ — поставить в профиль.</div>
+  ${MU.tracks.length?MU.tracks.map(t=>`<div class="mtr"><button class="mpb${MU.cur===t.id&&!AU.paused?' playing':''}" data-a="mplay" data-id="${esc(t.id)}">${MU.cur===t.id&&!AU.paused?'⏸':'▶'}</button><div class="mi"><b>${esc(t.title)}</b><div class="mbar"><i data-mp="${esc(t.id)}"></i></div></div><button class="mic" data-a="mfeat" data-id="${esc(t.id)}">${MU.feat===t.id?'★':'☆'}</button><button class="mic" data-a="mdel" data-id="${esc(t.id)}">🗑</button></div>`).join(''):'<div class="mute" style="padding:8px 0">Пока нет мелодий.</div>'}
+  <label class="btn" style="display:block;text-align:center;margin-top:10px;cursor:pointer">➕ Добавить мелодию<input type="file" id="mfile" accept="audio/*,.mp3,.m4a,.ogg,.wav,.aac" hidden></label></div>`;
+
+/* ================= ГОЛОСОВЫЕ: настоящая запись и воспроизведение ================= */
+Object.assign(ERR,{need_premium:'Нужен Premium',story_limit:'Не больше 12 историй одновременно',pin_limit:'В профиле можно закрепить до 9 подарков',empty:'Пустая история'});
+const vurl=id=>ON.base+'/api/voice/file?id='+id+'&token='+encodeURIComponent(ON.tok);
+const VA=new Audio();VA.preload='none';
+const _vplay=vplay,_vpStop=vpStop;
+vpStop=function(){try{VA.pause()}catch(x){}_vpStop()};
+vplay=function(el){
+  const id=el.dataset.mid,c=chat(openId),m=c&&c.msgs.find(x=>x.id===id);
+  if(!m||!m.va)return _vplay(el);
+  if(vp){const same=vp.id===id;vpStop();if(same)return}
+  try{AU.pause()}catch(x){}
+  const bars=[...el.querySelectorAll('.wv i')],tot=(+el.dataset.d||1);
+  el.classList.add('on');VA.src=vurl(m.va);
+  VA.play().catch(()=>{toast('Не удалось воспроизвести голосовое');vpStop()});
+  vp={id,el,iv:setInterval(()=>{const d=isFinite(VA.duration)&&VA.duration>0?VA.duration:tot,p=VA.currentTime/d;bars.forEach((b,i)=>b.classList.toggle('pd',i/bars.length<p));el.querySelector('span').textContent=dur(Math.max(0,Math.ceil(d-VA.currentTime)));if(VA.ended)vpStop()},100)};
+};
+const pickMime=()=>{const l=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'];return window.MediaRecorder?l.find(t=>MediaRecorder.isTypeSupported(t))||'':''};
+startRec=function(){
+  const c=chat(openId);if(!c||rec||!gate(c,''))return;
+  if(!ON.tok||!c.rid){toast('Голосовые работают в чатах с реальными людьми');return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('Браузер не поддерживает запись голоса');return}
+  const mime=pickMime();rec={t0:Date.now(),pending:true};
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    if(!rec){stream.getTracks().forEach(t=>t.stop());return}
+    const mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[],amps=[];
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    let ctx,an,buf;try{ctx=new(window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=256;ctx.createMediaStreamSource(stream).connect(an);buf=new Uint8Array(an.fftSize)}catch(x){}
+    Object.assign(rec,{mr,chunks,amps,stream,ctx,mime:mr.mimeType||mime||'audio/webm',pending:false,t0:Date.now()});
+    mr.start(250);$('#rt').textContent='0:00';
+    rec.iv=setInterval(()=>{$('#rt').textContent=dur(Math.floor((Date.now()-rec.t0)/1000));if(an){an.getByteTimeDomainData(buf);let mx=0;for(const v of buf)mx=Math.max(mx,Math.abs(v-128));amps.push(mx)}},100);
+    updComp();
+  }).catch(()=>{rec=null;updComp();toast('Разрешите доступ к микрофону в настройках браузера')});
+  updComp();
+};
+stopRec=function(sendIt){
+  if(!rec)return;const r=rec;rec=null;clearInterval(r.iv);updComp();
+  if(r.pending||!r.mr)return;
+  const s=Math.max(1,Math.round((Date.now()-r.t0)/1000)),c=chat(openId);
+  r.mr.onstop=async()=>{
+    r.stream.getTracks().forEach(t=>t.stop());try{r.ctx&&r.ctx.close()}catch(x){}
+    if(!sendIt||!c)return;
+    const blob=new Blob(r.chunks,{type:r.mime});
+    if(s<1||blob.size<600){toast('Слишком короткое');return}if(blob.size>4e6){toast('Слишком длинное');return}
+    const n=28,a=r.amps.length?r.amps:[40],w=Array.from({length:n},(_,i)=>{const from=Math.floor(i*a.length/n),to=Math.max(from+1,Math.floor((i+1)*a.length/n));let mx=0;for(let k=from;k<to&&k<a.length;k++)mx=Math.max(mx,a[k]);return Math.max(12,Math.min(100,Math.round(mx*2.6)))});
+    toast('Отправляю голосовое…');
+    try{const data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]);f.onerror=no;f.readAsDataURL(blob)});
+      const up=await api('/voice',{mime:r.mime,data});post(c,{vo:Math.min(s,600),w,va:up.id})}catch(x){bad(x)}
+  };
+  try{r.mr.stop()}catch(x){r.stream.getTracks().forEach(t=>t.stop())}
+};
+
+/* ================= МУЗЫКА: вся библиотека, чужие профили, мини-плеер ================= */
+MU.meta={};
+const _mplay=mplay;
+mplay=function(id,meta){if(meta)MU.meta[id]=meta;try{VA.pause();vpStop()}catch(x){}_mplay(id);miniUpd()};
+function miniUpd(){
+  let m=Q('#minip');if(!m){m=document.createElement('div');m.id='minip';document.body.appendChild(m)}
+  const t=MU.meta[MU.cur]||MU.tracks.find(x=>x.id===MU.cur);
+  if(!MU.cur||!t){m.classList.remove('on');return}
+  m.classList.add('on');m.innerHTML=`<button class="mpb${AU.paused?'':' playing'}" data-a="mplay" data-id="${esc(MU.cur)}">${AU.paused?'▶':'⏸'}</button><div class="mi"><b>${esc(t.title)}</b><small>${esc(t.name?t.name+' · @'+t.user:'Моя мелодия')}</small></div><button class="mic" data-a="mclose">✕</button>`;
+}
+['play','pause','ended'].forEach(n=>AU.addEventListener(n,miniUpd));
+Object.assign(A,{
+  mplay(d){mplay(d.id,d.t?{title:d.t,name:d.n,user:d.u}:undefined)},
+  mclose(){AU.pause();MU.cur='';miniUpd()},
+  mlib(){if(!logged())return;ovPush({title:'Музыка',sub:'Вся музыка Taggram',body:libBody,chips:libChips,load:libLoad})},
+  async mlibq(){sheet(`<h3>Поиск музыки</h3><input class="ecoin" id="lq" placeholder="Название или @ник" value="${esc(LIB.q)}" autocomplete="off"><button class="btn" style="width:100%" data-a="mlibgo">Найти</button>`)},
+  mlibgo(){LIB.q=(Q('#lq')||{}).value||'';closeSheet();libLoad()}
+});
+let LIB={q:'',tracks:[],busy:1};
+async function libLoad(){LIB.busy=1;try{const r=await api('/music/all?q='+encodeURIComponent(LIB.q));LIB.tracks=r.tracks;r.tracks.forEach(t=>MU.meta[t.id]=t)}catch(x){bad(x)}LIB.busy=0;ovRender()}
+const libChips=()=>`<button data-a="mlibq">🔍 ${LIB.q?esc(LIB.q):'Поиск'}</button>${LIB.q?'<button data-a="mlibgo" onclick="">✕ Сбросить</button>':''}`;
+const libBody=()=>LIB.busy&&!LIB.tracks.length?'<div class="eempty">Загрузка…</div>':LIB.tracks.length?LIB.tracks.map(t=>`<div class="mtr"><button class="mpb${MU.cur===t.id&&!AU.paused?' playing':''}" data-a="mplay" data-id="${esc(t.id)}">${MU.cur===t.id&&!AU.paused?'⏸':'▶'}</button><div class="mi"><b>${esc(t.title)}</b><small class="mute">${esc(t.name)} · @${esc(t.user)}</small></div></div>`).join(''):'<div class="eempty">Музыки пока нет.<br>Добавьте свою в профиле.</div>';
+A.mlibgo=function(){const el=Q('#lq');LIB.q=el?el.value:'';closeSheet();libLoad()};
+
+/* профиль собеседника: его музыка и закреплённые подарки */
+const _profSheet=profSheet;
+profSheet=function(c){
+  _profSheet.apply(this,arguments);
+  if(!c||!c.rid||!ON.tok)return;
+  Promise.all([api('/music?uid='+c.rid).catch(()=>({tracks:[]})),api('/eco/user-gifts?uid='+c.rid).catch(()=>({items:[]}))]).then(([m,g])=>{
+    const sh=Q('#sheet');if(!sh||!Q('#back.open'))return;let h='';
+    m.tracks.forEach(t=>MU.meta[t.id]=Object.assign({name:c.name,user:c.user||''},t));
+    if(m.tracks.length)h+=`<div class="card" style="margin-top:10px"><h2 style="margin:0 0 4px">🎵 Музыка</h2>${m.tracks.map(t=>`<div class="mtr"><button class="mpb${MU.cur===t.id&&!AU.paused?' playing':''}" data-a="mplay" data-id="${esc(t.id)}">${MU.cur===t.id&&!AU.paused?'⏸':'▶'}</button><div class="mi"><b>${esc(t.title)}</b></div></div>`).join('')}</div>`;
+    if(g.items.length)h+=`<div class="card" style="margin-top:10px"><h2 style="margin:0 0 8px">🎁 Подарки в профиле</h2><div class="ecg">${g.items.map(i=>card(i,{tag:'button',name:1,attrs:`data-a="ugift" data-uid="${esc(i.uid)}"`})).join('')}</div></div>`;
+    if(h){sh.insertAdjacentHTML('beforeend',h);E.ug=Object.fromEntries(g.items.map(i=>[i.uid,i]))}
+  });
+};
+A.ugift=function(d){const it=E.ug&&E.ug[d.uid];if(it)itemSheet(it,false)};
+
+/* ================= ПОДАРКИ В ПРОФИЛЕ + ЭМОДЗИ-СТАТУС ================= */
+let UG={items:[],pins:[],ok:false};
+async function ugLoad(){if(!ON.tok||!ON.me)return;try{const r=await api('/eco/user-gifts');UG={items:r.items,pins:r.pins,ok:true};if(tab==='profile'&&!Q('#back.open'))render()}catch(x){}}
+const EMO2=['😎','🔥','⭐','👑','💎','🎄','❄️','🦄','🐍','🎁','🚀','💜','🌈','🍀','👻','🤖','😈','🥶','🎅','🧸','☃️','🦌','🔔','🕯️','🍪','🥂','🎆','🎇','🧦','⛄','💫','✨','🌟','💥','🎵','🎧','🎮','📸','🏆','🍕'];
+Object.assign(A,{
+  async ipin(){const on=UG.pins.includes(CUR.uid);try{await api('/eco/pin',{item:CUR.uid,on:!on});closeSheet();toast(on?'Убрано из профиля':'Подарок закреплён в профиле');await ugLoad()}catch(x){bad(x)}},
+  async wemoc(){const v=(Q('#emoc')||{}).value||'';try{await api('/eco/emoji',{emoji:v});toast('Эмодзи-статус обновлён');await refresh();render()}catch(x){bad(x)}}
+});
+const profileCards=()=>{
+  const m=E.me;if(!m)return'';const prem=m.prem>Date.now();
+  const pin=UG.items.length?`<div class="ecg">${UG.items.map((i,k)=>card(i,{tag:'button',name:1,delay:k*30,attrs:`data-a="mkmine" data-uid="${esc(i.uid)}"`})).join('')}</div>`:'<div class="mute" style="font-size:13px">Откройте свой подарок → «В профиль», и его увидят все.</div>';
+  return`<div class="card" id="pgcard" style="margin-top:12px"><h2 style="margin:0 0 8px">🎁 Подарки в профиле</h2>${pin}</div>
+  <div class="card" id="emocard" style="margin-top:12px"><h2 style="margin:0 0 4px">✨ Эмодзи-статус ${prem&&m.emo?m.emo:''}</h2>
+  ${prem?`<div class="emgrid">${EMO2.map(e=>`<button class="${m.emo===e?'on':''}" data-a="wemo" data-e="${e}">${e}</button>`).join('')}<button data-a="wemo" data-e="">✕</button></div><div class="inl" style="margin-top:8px"><input class="ecoin" id="emoc" placeholder="Свой эмодзи" maxlength="4" style="margin:0"><button class="btn" data-a="wemoc">Поставить</button></div>`
+  :`<div class="mute" style="font-size:13px;margin:4px 0 10px">Эмодзи рядом с именем, как в Telegram, доступен с Premium.</div><button class="btn" style="width:100%" data-a="wallet">Получить Premium</button>`}</div>`;
+};
+A.mkmine=function(d){const it=UG.items.find(x=>x.uid===d.uid);if(it)itemSheet(it,true)};
+
+/* ================= ИСТОРИИ (публикация — только с Premium) ================= */
+let ST={list:[],draft:null};
+const stimg=id=>ON.base+'/api/story/img?id='+id+'&token='+encodeURIComponent(ON.tok);
+async function stLoad(){if(!ON.tok||!ON.me)return;try{ST.list=(await api('/stories')).list;if(tab==='chats'&&!Q('#back.open')&&!Q('#stv'))render()}catch(x){}}
+setInterval(()=>{if(!document.hidden)stLoad()},45000);
+const stBar=()=>{
+  const me=ST.list.find(x=>x.uid===ON.me.id),oth=ST.list.filter(x=>x.uid!==ON.me.id);
+  return`<div class="stories"><button data-a="mystory"><span class="ring${me?'':' add'}">${av(S.me,52)}<b class="plus">+</b></span>Моя история</button>${oth.map(u=>{const seen=u.items.every(i=>i.seen);return`<button data-a="stview" data-uid="${esc(u.uid)}"><span class="ring ${seen?'seen':''}">${av({name:u.name,photo:u.photo},52)}</span>${esc(u.name.slice(0,10))}</button>`}).join('')}</div>`};
+const STPRE=[['#e5484d','#7a1f3d'],['#ff9a44','#fc6076'],['#43cea2','#185a9d'],['#7f5af0','#2cb67d'],['#ffd24d','#ff6a73'],['#0f2027','#2c5364'],['#f953c6','#b91d73'],['#1d976c','#93f9b9']];
+const STEMO=['🎄','⛄','🎁','🎅','❄️','✨','🔥','❤️','🥂','🎆','🦌','🔔'];
+function stDraftHTML(){const d=ST.draft;return`<div class="stp" id="stp" style="background:linear-gradient(160deg,${d.c1},${d.c2})">${d.img?`<img src="${d.img}" alt="">`:''}<div class="ste">${esc(d.emo)}</div><div class="stt" id="stt" style="color:${d.col};font-size:${d.fs}px">${esc(d.t)||'Ваш текст'}</div></div>`}
+function stPrev(){const d=ST.draft;if(!d)return;d.t=(Q('#stin')||{}).value||'';d.fs=+(Q('#stfs')||{value:28}).value;const p=Q('#stp');if(p){p.style.background=`linear-gradient(160deg,${d.c1},${d.c2})`;p.querySelector('.ste').textContent=d.emo;const t=p.querySelector('.stt');t.textContent=d.t||'Ваш текст';t.style.color=d.col;t.style.fontSize=d.fs+'px';let im=p.querySelector('img');if(d.img){if(!im){im=document.createElement('img');p.prepend(im)}im.src=d.img}else if(im)im.remove()}}
+document.addEventListener('input',e=>{const i=e.target;if(!i||!ST.draft)return;if(i.id==='stc1')ST.draft.c1=i.value;else if(i.id==='stc2')ST.draft.c2=i.value;else if(i.id==='stcol')ST.draft.col=i.value;else if(i.id!=='stin'&&i.id!=='stfs')return;stPrev()});
+document.addEventListener('change',async e=>{const i=e.target;if(!i||i.id!=='stfile'||!i.files[0])return;const f=i.files[0];i.value='';
+  try{const url=URL.createObjectURL(f),img=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=url}),k=Math.min(1,720/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    let q=.72,out=cv.toDataURL('image/jpeg',q);while(out.length>400e3&&q>.3){q-=.12;out=cv.toDataURL('image/jpeg',q)}ST.draft.img=out;stPrev()}catch(x){toast('Не удалось загрузить фото')}});
+Object.assign(A,{
+  mystory(){
+    if(!logged())return;const me=ST.list.find(x=>x.uid===ON.me.id),prem=E.me&&E.me.prem>Date.now();
+    if(me)return sheet(`<h3>Моя история</h3><button class="btn" style="width:100%" data-a="stview" data-uid="${esc(ON.me.id)}">👁 Смотреть (${me.items.length})</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="stnew">➕ Добавить историю</button>`);
+    A.stnew()},
+  stnew(){
+    const prem=E.me&&E.me.prem>Date.now();
+    if(!prem){return sheet(`<div style="text-align:center"><div style="font-size:54px">📸</div><h3>Истории — с Premium</h3><div class="mute">Публиковать истории, красить фон, добавлять текст, эмодзи и фото могут пользователи Premium. Смотреть истории друзей можно всем.</div><button class="btn" style="width:100%;margin-top:14px" data-a="wallet">Получить Premium</button></div>`)}
+    ST.draft={c1:STPRE[0][0],c2:STPRE[0][1],col:'#ffffff',fs:28,emo:'🎄',t:'',img:''};
+    sheet(`<h3>Новая история</h3>${stDraftHTML()}<textarea class="ecoin" id="stin" maxlength="300" rows="2" placeholder="Текст истории"></textarea>
+    <div class="stpre">${STPRE.map((p,i)=>`<button data-a="stpre" data-i="${i}" style="background:linear-gradient(160deg,${p[0]},${p[1]})"></button>`).join('')}</div>
+    <div class="strow"><label>Фон<input type="color" id="stc1" value="${ST.draft.c1}"><input type="color" id="stc2" value="${ST.draft.c2}"></label><label>Текст<input type="color" id="stcol" value="#ffffff"></label><label>Размер<input type="range" id="stfs" min="16" max="48" value="28"></label></div>
+    <div class="emgrid">${STEMO.map(e=>`<button data-a="stemo" data-e="${e}">${e}</button>`).join('')}<button data-a="stemo" data-e="">✕</button></div>
+    <label class="btn ghost" style="display:block;text-align:center;margin-top:8px;cursor:pointer">🖼 Фото<input type="file" id="stfile" accept="image/*" hidden></label>
+    <button class="btn" style="width:100%;margin-top:10px" data-a="stpub">Опубликовать на 24 часа</button>`)},
+  stpre(d){const p=STPRE[+d.i];ST.draft.c1=p[0];ST.draft.c2=p[1];Q('#stc1').value=p[0];Q('#stc2').value=p[1];stPrev()},
+  stemo(d){ST.draft.emo=d.e;stPrev()},
+  async stpub(){const d=ST.draft;stPrev();try{await api('/story',{t:d.t,emo:d.emo,c1:d.c1,c2:d.c2,col:d.col,fs:d.fs,img:d.img});closeSheet();toast('История опубликована ✨');try{nyBurst(innerWidth/2,innerHeight*.4)}catch(x){}await stLoad()}catch(x){bad(x)}},
+  story(d){const c=chat(d.id);if(c&&c.rid)A.stview({uid:c.rid});else toast('У этого контакта нет историй')},
+  stview(d){closeSheet();const u=ST.list.find(x=>x.uid===d.uid);if(!u)return;stOpen(u)},
+  stclose(){stStop();const v=Q('#stv');if(v)v.remove();stLoad()},
+  async stdel(){const v=Q('#stv');if(!v||!v.__s)return;const it=v.__s.u.items[v.__s.i];try{await api('/story/del',{id:it.id});toast('История удалена');A.stclose()}catch(x){bad(x)}}
+});
+let stT=0;function stStop(){clearInterval(stT)}
+function stOpen(u){
+  stStop();let v=Q('#stv');if(v)v.remove();v=document.createElement('div');v.id='stv';v.className='stv';v.__s={u,i:Math.max(0,u.items.findIndex(x=>!x.seen))};document.body.appendChild(v);
+  const mine=u.uid===ON.me.id,show=()=>{
+    const s=v.__s,it=u.items[s.i],t0=Date.now(),D=5200;
+    v.innerHTML=`<div class="stbg" style="background:linear-gradient(160deg,${it.c1},${it.c2})">${it.img?`<img src="${stimg(it.id)}" alt="">`:''}</div>
+    <div class="stbars">${u.items.map((_,k)=>`<i><b style="width:${k<s.i?100:0}%"></b></i>`).join('')}</div>
+    <div class="sthead">${av({name:u.name,photo:u.photo},38)}<div><b>${esc(u.name)}</b><small>${new Date(it.ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small></div><span style="flex:1"></span>${mine?'<button data-a="stdel">🗑</button>':''}<button data-a="stclose">✕</button></div>
+    <div class="stbody"><div class="ste big">${esc(it.emo)}</div><div class="stt" style="color:${it.col};font-size:${it.fs}px">${esc(it.t)}</div></div>
+    <button class="stz l" data-a="stprev"></button><button class="stz r" data-a="stnext"></button>${mine?`<div class="stviews">👁 ${it.n}</div>`:''}`;
+    if(!mine&&!it.seen){it.seen=true;api('/story/view',{id:it.id}).catch(()=>{})}
+    stStop();const bar=v.querySelectorAll('.stbars i b')[s.i];stT=setInterval(()=>{const p=(Date.now()-t0)/D;if(bar)bar.style.width=Math.min(100,p*100)+'%';if(p>=1)A.stnext()},50)};
+  v.__show=show;show();
+}
+A.stnext=function(){const v=Q('#stv');if(!v)return;const s=v.__s;if(s.i+1>=s.u.items.length)return A.stclose();s.i++;v.__show()};
+A.stprev=function(){const v=Q('#stv');if(!v)return;const s=v.__s;s.i=Math.max(0,s.i-1);v.__show()};
+
+/* ================= АККАУНТ: без демо и адреса сервера ================= */
+onAccountHTML=function(){const on=!!ON.tok;return`<div class="card"><div class="accst ${on?(ON.ok?'ok':'wait'):'off'}"><i></i>${on?(ON.ok?'Подключено':'Подключаемся…'):'Не выполнен вход'}</div>${on&&ON.me?`<div class="kv"><b>@${esc(ON.me.user)}</b><small>Ваше имя пользователя: по нему вас находят</small></div>`:''}</div>
+  <div class="card">${on?'<button class="btn ghost" data-a="resync" style="width:100%">Синхронизировать сейчас</button><button class="btn bd" data-a="onlogout" style="width:100%;margin-top:10px">Выйти из аккаунта</button>':'<button class="btn" data-a="onlogin" style="width:100%">Войти или зарегистрироваться</button>'}</div>`};
+
 /* ---------- нижнее меню: подъём над панелью браузера + установка как приложение ---------- */
 (()=>{
   const m=document.createElement('meta');m.name='theme-color';m.content='#0a1128';document.head.appendChild(m);
@@ -2607,7 +2901,11 @@ Object.assign(A,{
 });
 const _render2=render;
 render=function(){_render2.apply(this,arguments);
+  if(tab==='profile'){const sc=Q('#screen');if(sc&&!sc.querySelector('#pgcard')&&ON.tok&&E.me){if(!UG.ok)ugLoad();const hr=sc.querySelector('.hero');if(hr)hr.insertAdjacentHTML('afterend',profileCards())}
+    if(sc&&!sc.querySelector('#mcard')&&ON.tok){if(!MU.loaded)musLoad();sc.insertAdjacentHTML('beforeend',mcard()+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="mlib">🎧 Вся музыка Taggram</button>');
+    const bar=sc.querySelector('.music'),ft=MU.tracks.find(t=>t.id===MU.feat);if(bar&&ft){const sp=bar.querySelector('span');if(sp)sp.textContent=ft.title;bar.classList.toggle('paused',AU.paused)}}return}
   if(tab!=='settings')return;const sc=Q('#screen');if(!sc||sc.querySelector('#navcard'))return;
+  sc.insertAdjacentHTML('beforeend',`<div class="card" id="sndcard" style="margin-top:12px"><h2 style="margin:0 0 6px">Звук сообщений</h2><div class="mute" style="font-size:13px;margin-bottom:6px">Нажмите ▶ чтобы послушать, на название — чтобы выбрать.</div>${Object.entries(SND).map(([k,v])=>`<div class="snd${(S.set.snd||'bells')===k?' on':''}"><button class="mpb" data-a="sndplay" data-k="${k}">▶</button><button class="sn" data-a="sndpick" data-k="${k}">${v[0]}${(S.set.snd||'bells')===k?' ✓':''}</button></div>`).join('')}</div>`);
   const standalone=matchMedia&&matchMedia('(display-mode: standalone)').matches;
   sc.insertAdjacentHTML('beforeend',`<div class="card" id="navcard" style="margin-top:12px"><h2 style="margin:0 0 6px">Нижнее меню</h2><div class="mute" style="font-size:13px;margin-bottom:10px">Если меню спряталось под панелью браузера — поднимите его.${standalone?'':' Лучше всего: меню браузера ⋮ → «Добавить на главный экран» — приложение откроется без панелей.'}</div><div class="btns"><button class="btn" style="flex:1" data-a="navup">⬆ Выше</button><button class="btn ghost" style="flex:1" data-a="navdown">⬇ Ниже</button><button class="btn ghost" style="flex:1" data-a="navreset">Сброс</button></div></div>`)};
 
@@ -2615,9 +2913,10 @@ render=function(){_render2.apply(this,arguments);
 const _cv=chatsView;
 chatsView=function(){
   let h=_cv();
-  h=h.replace('<h1>Чаты</h1>','<div class="tgtop"><img class="tglogo" src="/bot.jpg" alt=""><b>Taggram</b></div>');
+  h=h.replace('<h1>Чаты</h1>','<div class="tgtop"><img class="tglogo" src="/bot.jpg" alt=""><b>Taggram</b><button class="tgmus" data-a="mlib" aria-label="Музыка">🎧</button></div>');
   h=h.replace(/<button class="card" data-a="bonus"[\s\S]*?<\/button>/,'');
-  h=h.replace(/<div class="stories">[\s\S]*?<\/div>(?=\s*<label class="search">)/,'');
+  h=h.replace(/<div class="stories">[\s\S]*?<\/div>(?=\s*<label class="search">)/,ON.tok&&ON.me?stBar():'');
+  if(ON.tok&&!ST.at){ST.at=1;stLoad()}
   const ar=S.chats.filter(c=>c.arch);
   if(ar.length&&folder==='all'&&!q){const l=ar.sort((a,b)=>(last(b)?.ts||0)-(last(a)?.ts||0))[0],un=ar.reduce((a,c)=>a+(c.unread||0),0);
     h=h.replace('<div id="list">','<div id="list"><button class="row arch" data-a="folder" data-k="arch"><span class="archi">'+I('bm')+'</span><div class="mid"><div class="t"><span>Архив чатов</span></div><div class="s">'+esc(ar.slice(0,3).map(c=>c.name).join(', '))+'</div></div><div class="r">'+(un?'<span class="badge mt">'+un+'</span>':'<span class="badge mt" style="background:var(--surface2)">'+ar.length+'</span>')+'</div></button>')}

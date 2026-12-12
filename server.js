@@ -69,7 +69,7 @@ function emit(userId, type, data) {
   const payload = 'event: ' + type + '\ndata: ' + JSON.stringify(data) + '\n\n';
   for (const res of set) { try { res.write(payload); } catch (e) {} }
 }
-function pub(u) { return u ? { id: u.id, name: u.name, user: u.user, bio: u.bio || '', photo: u.photo || '', on: isOn(u.id), seen: u.seen || 0, prem: (u.premUntil || 0) > now() ? 1 : 0, emo: (u.premUntil || 0) > now() ? (u.emo || '') : '', pbg: u.pbg || null } : null; }
+function pub(u) { return u ? { id: u.id, name: u.name, user: u.user, bio: u.bio || '', photo: u.photo || '', on: isOn(u.id), seen: u.seen || 0, prem: (u.premUntil || 0) > now() ? 1 : 0, emo: (u.premUntil || 0) > now() ? (u.emo || '') : '', pbg: u.pbg || null, mus: u.mfeat && db.music && db.music[u.mfeat] ? { id: u.mfeat, title: db.music[u.mfeat].title } : null } : null; }
 function presence(id) {
   const u = db.users[id]; if (!u) return;
   const p = { id, on: isOn(id), seen: u.seen || 0 };
@@ -77,7 +77,7 @@ function presence(id) {
 }
 function pubMsg(m) {
   const o = { id: m.id, from: m.from, to: m.to, ts: m.ts, rd: !!m.rd };
-  for (const k of ['t', 'g', 'gn', 'rep', 'fwd', 'ph', 'vo', 'ed']) if (m[k] !== undefined) o[k] = m[k];
+  for (const k of ['t', 'g', 'gn', 'rep', 'fwd', 'ph', 'vo', 'va', 'w', 'ed']) if (m[k] !== undefined) o[k] = m[k];
   o.r = m.r || [];
   return o;
 }
@@ -161,7 +161,9 @@ function newSession(u) {
   db.tokens[sha(token)] = u.id; save();
   return token;
 }
-function meOf(u) { return Object.assign(pub(u), { on: true, admin: ADMINS.includes(u.user.toLowerCase()), created: u.created }); }
+const isAdmin = u => !!u && (ADMINS.includes(u.user.toLowerCase()) || (db.admins || []).includes(u.user.toLowerCase()) || !!(u.tg && db.tg && db.tg[u.tg] && BOT_ADMINS.includes(String(db.tg[u.tg].tgUser || '').toLowerCase())));
+const isRoot = u => !!u && (ADMINS.includes(u.user.toLowerCase()) || !!(u.tg && db.tg && db.tg[u.tg] && BOT_ADMINS.includes(String(db.tg[u.tg].tgUser || '').toLowerCase())));
+function meOf(u) { return Object.assign(pub(u), { on: true, admin: isAdmin(u), created: u.created }); }
 
 const routes = {
   'POST /api/register': async (req, res, u, q, b) => {
@@ -224,6 +226,8 @@ const routes = {
     if (b.t != null) m.t = clip(b.t, 4096);
     if (b.g || b.gn) return fail(res, 400, 'gift_forbidden'); // подарки отправляются только через /api/eco/*
     for (const k of ['rep', 'fwd', 'vo']) if (b[k] != null) { const j = JSON.stringify(b[k]); if (j.length <= 2500) m[k] = b[k]; }
+    if (typeof b.va === 'string' && /^[A-Za-z0-9_-]{6,20}$/.test(b.va) && db.voice && db.voice[b.va]) m.va = b.va;
+    if (Array.isArray(b.w) && b.w.length <= 48) m.w = b.w.map(x => Math.max(8, Math.min(100, Math.round(+x) || 20)));
     if (typeof b.ph === 'string' && b.ph.startsWith('data:image/') && b.ph.length <= 450e3) m.ph = b.ph;
     if (m.t === undefined && !m.g && !m.ph && m.vo === undefined) return fail(res, 400, 'empty');
     db.msgs.push(m); byId.set(id, m); addContact(u.id, to.id);
@@ -314,17 +318,26 @@ const sumW = a => a.reduce((s, x) => s + x[x.length - 1], 0);
 function pick(arr) { let r = Math.random() * sumW(arr); for (const x of arr) { r -= x[x.length - 1]; if (r <= 0) return x; } return arr[0]; }
 function roll(arr, luck) { let best = pick(arr); for (let i = 1; i < (luck || 1); i++) { const c = pick(arr); if (c[c.length - 1] < best[best.length - 1]) best = c; } return best; }
 const pct = (arr, x) => Math.round(x[x.length - 1] / sumW(arr) * 1000) / 10;
+const h2rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
+function shiftHex(hex, dh, ds, dl) { // сдвиг оттенка/насыщенности/яркости -> уникальный цвет
+  const [r, g, b] = h2rgb(hex), mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0, l = (mx + mn) / 2;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  h = (h + dh + 360) % 360; s = Math.min(1, Math.max(0, s + ds)); l = Math.min(.9, Math.max(.1, l + dl));
+  const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+  return '#' + [f(0), f(8), f(4)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
 function mint(slug, owner, luck, from) {
   const g = CAT.get(slug); if (!g) return null;
   const m = roll(MODELS, luck), b = roll(BGS, luck), p = roll(PATS, luck);
-  const num = db.counters[slug] = (db.counters[slug] || 0) + 1;
-  const it = { id: rid(7), slug, num, model: m[0], bg: b[0], pat: p[0], owner, from: from || '', ts: now(), list: null };
+  const num = db.counters[slug] = (db.counters[slug] || 0) + 1, sn = db.counters.__all = (db.counters.__all || 0) + 1;
+  const dh = Math.round(Math.random() * 40 - 20), ds = Math.random() * .12 - .06, dl = Math.random() * .1 - .05;
+  const it = { id: rid(7), slug, num, sn, model: m[0], bg: b[0], bc: [shiftHex(b[1], dh, ds, dl), shiftHex(b[2], dh, ds, dl)], pat: p[0], owner, from: from || '', ts: now(), list: null };
   db.items[it.id] = it; return it;
 }
 const MOD = new Map(MODELS.map(x => [x[0], x])), BG = new Map(BGS.map(x => [x[0], x])), PT = new Map(PATS.map(x => [x[0], x]));
 function snap(it) {
   const m = MOD.get(it.model) || MODELS[0], b = BG.get(it.bg) || BGS[0], p = PT.get(it.pat) || PATS[0];
-  return { uid: it.id, g: it.slug, num: it.num, md: { n: m[0], hr: m[1], fx: m[2], r: pct(MODELS, m) }, bd: { n: b[0], c1: b[1], c2: b[2], r: pct(BGS, b) }, sy: { n: p[0], e: p[1], r: pct(PATS, p) } };
+  return { uid: it.id, g: it.slug, num: it.num, sn: it.sn || 0, md: { n: m[0], hr: m[1], fx: m[2], r: pct(MODELS, m) }, bd: { n: b[0], c1: it.bc ? it.bc[0] : b[1], c2: it.bc ? it.bc[1] : b[2], r: pct(BGS, b) }, sy: { n: p[0], e: p[1], r: pct(PATS, p) } };
 }
 const itemOut = it => Object.assign(snap(it), { ts: it.ts, from: it.from || '', list: it.list || null, owner: it.owner });
 const rt = x => Math.round(x * 1000) / 1000;
@@ -343,7 +356,7 @@ const myItems = uid => Object.values(db.items).filter(i => i.owner === uid);
 function ecoMe(u) {
   ensureEco(u);
   return {
-    stars: u.stars, ton: rt(u.ton), prem: isPrem(u) ? u.premUntil : 0, emo: u.emo || '', pbg: u.pbg || null,
+    admin: isAdmin(u), stars: u.stars, ton: rt(u.ton), prem: isPrem(u) ? u.premUntil : 0, emo: u.emo || '', pbg: u.pbg || null,
     items: myItems(u.id).sort((a, b) => b.ts - a.ts).map(itemOut), tx: u.tx.slice(0, 40),
     dailyAt: u.dailyAt || 0, deposit: { address: TON_ADDRESS, comment: u.depCode, usdtMaster: USDT_MASTER, starsPerUsdt: STARS_PER_USDT },
     cfg: { gramPerTon: GRAM_PER_TON, starsPerTon: STARS_PER_TON, premiumTon: PREMIUM_TON, premiumStars: Math.round(PREMIUM_TON * STARS_PER_TON), fee: FEE, starsPerUsdt: STARS_PER_USDT },
@@ -475,21 +488,21 @@ Object.assign(routes, {
   },
   /* ---- админ ---- */
   'POST /api/admin/grant': async (req, res, u, q, b) => {
-    if (!ADMINS.includes(u.user.toLowerCase())) return fail(res, 403, 'forbidden');
+    if (!isAdmin(u)) return fail(res, 403, 'forbidden');
     const id = byName.get(clip(b.user, 40).replace(/^@/, '').toLowerCase()), t = id && db.users[id]; if (!t) return fail(res, 404, 'no_user');
     ensureEco(t); const s = Math.trunc(+b.stars || 0), n = rt(+b.ton || 0);
     t.stars = Math.max(0, t.stars + s); t.ton = Math.max(0, rt(t.ton + n)); tx(t, 'Начисление от администрации', s, n);
     if (b.gift && CAT.has(b.gift)) { const it = mint(b.gift, t.id, 1, 'Taggram'); tx(t, 'Подарок от администрации: ' + CAT.get(b.gift).n + ' #' + it.num, 0); }
     save(); ecoPoke(t.id); json(res, 200, { ok: 1, stars: t.stars, ton: t.ton });
   },
-  'GET /api/admin/withdraws': async (req, res, u) => { if (!ADMINS.includes(u.user.toLowerCase())) return fail(res, 403, 'forbidden'); json(res, 200, { list: db.withdraws.filter(w => !w.done) }); },
-  'POST /api/admin/withdraw-done': async (req, res, u, q, b) => { if (!ADMINS.includes(u.user.toLowerCase())) return fail(res, 403, 'forbidden'); const w = db.withdraws.find(x => x.id === b.id); if (w) w.done = true; save(); json(res, 200, { ok: 1 }); },
+  'GET /api/admin/withdraws': async (req, res, u) => { if (!isAdmin(u)) return fail(res, 403, 'forbidden'); json(res, 200, { list: db.withdraws.filter(w => !w.done) }); },
+  'POST /api/admin/withdraw-done': async (req, res, u, q, b) => { if (!isAdmin(u)) return fail(res, 403, 'forbidden'); const w = db.withdraws.find(x => x.id === b.id); if (w) w.done = true; save(); json(res, 200, { ok: 1 }); },
   'GET /api/admin/export': async (req, res, u) => {
-    if (!ADMINS.includes(u.user.toLowerCase())) return fail(res, 403, 'forbidden');
+    if (!isAdmin(u)) return fail(res, 403, 'forbidden');
     flush(); res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Disposition': 'attachment; filename="db.json"' }); res.end(JSON.stringify(db));
   },
   'POST /api/admin/import': async (req, res, u, q, b) => {
-    if (!ADMINS.includes(u.user.toLowerCase())) return fail(res, 403, 'forbidden');
+    if (!isAdmin(u)) return fail(res, 403, 'forbidden');
     if (!b.db || typeof b.db !== 'object' || !b.db.users) return fail(res, 400, 'bad_db');
     fs.writeFileSync(DB_FILE + '.bak', JSON.stringify(db)); fs.writeFileSync(DB_FILE, JSON.stringify(b.db)); json(res, 200, { ok: 1 });
     setTimeout(() => process.exit(0), 300); // Render перезапустит сервис и подхватит базу
@@ -690,6 +703,146 @@ Object.assign(routes, {
 });
 PUBLIC_ROUTES.add('GET /api/config'); PUBLIC_ROUTES.add('POST /api/auth/verify'); PUBLIC_ROUTES.add('POST /api/auth/signup');
 
+/* ================= АДМИНЫ И МУЗЫКА ================= */
+if (!db.admins) db.admins = []; if (!db.music) db.music = {};
+const MUSIC_DIR = path.join(DATA_DIR, 'music'); fs.mkdirSync(MUSIC_DIR, { recursive: true });
+const musicOut = m => ({ id: m.id, uid: m.uid, title: m.title, size: m.size, ts: m.ts });
+async function musicTelegram(m, buf) {
+  if (!BOT_TOKEN || !BACKUP_CHAT_ID) return;
+  try {
+    const fd = new FormData(); fd.append('chat_id', BACKUP_CHAT_ID); fd.append('disable_notification', 'true'); fd.append('caption', 'Мелодия: ' + m.title);
+    fd.append('audio', new Blob([buf], { type: m.mime }), 'track.' + (m.mime.split('/')[1] || 'mp3').replace(/[^a-z0-9]/g, ''));
+    const r = await (await fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendAudio', { method: 'POST', body: fd, signal: AbortSignal.timeout(60000) })).json();
+    const a = r.ok && (r.result.audio || r.result.document); if (a) { m.fid = a.file_id; save(); }
+  } catch (e) { console.error('music tg', e.message); }
+}
+Object.assign(routes, {
+  'GET /api/admin/admins': async (req, res, u) => {
+    if (!isAdmin(u)) return fail(res, 403, 'forbidden');
+    json(res, 200, { root: [...new Set([...ADMINS, ...BOT_ADMINS.map(x => '@' + x + ' (Telegram)')])], list: db.admins, me: isRoot(u) });
+  },
+  'POST /api/admin/admins': async (req, res, u, q, b) => {
+    if (!isAdmin(u)) return fail(res, 403, 'forbidden');
+    const name = clip(b.user, 40).replace(/^@/, '').toLowerCase(), id = byName.get(name);
+    if (!id) return fail(res, 404, 'no_user');
+    if (b.on === false || b.on === 'false') { if (!isRoot(u)) return fail(res, 403, 'forbidden'); db.admins = db.admins.filter(x => x !== name); }
+    else if (!db.admins.includes(name)) db.admins.push(name);
+    save(); emit(id, 'eco', { t: now() }); json(res, 200, { ok: 1, list: db.admins });
+  },
+  'POST /api/music': async (req, res, u, q, b) => {
+    if (!limit('mus:' + u.id, 12, 600e3)) return fail(res, 429, 'too_many');
+    const mime = String(b.mime || '').toLowerCase(); if (!/^audio\/(mpeg|mp3|mp4|m4a|x-m4a|aac|ogg|opus|wav|x-wav|webm|flac)$/.test(mime)) return fail(res, 400, 'bad_audio');
+    let buf; try { buf = Buffer.from(String(b.data || ''), 'base64'); } catch (e) { return fail(res, 400, 'bad_audio'); }
+    if (buf.length < 1000 || buf.length > 6.5e6) return fail(res, 413, 'audio_big');
+    if (Object.values(db.music).filter(m => m.uid === u.id).length >= 20) return fail(res, 400, 'music_limit');
+    const m = { id: rid(8), uid: u.id, title: clip(b.title, 60).trim() || 'Мелодия', mime, size: buf.length, ts: now(), fid: '' };
+    fs.writeFileSync(path.join(MUSIC_DIR, m.id), buf); db.music[m.id] = m; if (!u.mfeat) u.mfeat = m.id; save();
+    musicTelegram(m, buf); json(res, 200, { ok: 1, track: musicOut(m), feat: u.mfeat });
+  },
+  'GET /api/music': async (req, res, u, q) => {
+    const uid = q.get('uid') || u.id, t = db.users[uid]; if (!t) return fail(res, 404, 'no_user');
+    json(res, 200, { feat: t.mfeat || '', tracks: Object.values(db.music).filter(m => m.uid === uid).sort((a, b) => a.ts - b.ts).map(musicOut) });
+  },
+  'POST /api/music/del': async (req, res, u, q, b) => {
+    const m = db.music[b.id]; if (!m || (m.uid !== u.id && !isAdmin(u))) return fail(res, 404, 'no_item');
+    delete db.music[m.id]; try { fs.unlinkSync(path.join(MUSIC_DIR, m.id)); } catch (e) {}
+    const o = db.users[m.uid]; if (o && o.mfeat === m.id) o.mfeat = (Object.values(db.music).find(x => x.uid === o.id) || {}).id || '';
+    save(); json(res, 200, { ok: 1 });
+  },
+  'POST /api/music/feature': async (req, res, u, q, b) => {
+    if (b.id && (!db.music[b.id] || db.music[b.id].uid !== u.id)) return fail(res, 404, 'no_item');
+    u.mfeat = b.id || ''; save(); const p = pub(u); for (const c of contacts.get(u.id) || []) emit(c, 'profile', p); json(res, 200, { ok: 1 });
+  },
+  'GET /api/music/file': async (req, res, u, q) => {
+    const m = db.music[q.get('id')]; if (!m) return fail(res, 404, 'no_item');
+    const f = path.join(MUSIC_DIR, m.id); let buf = null;
+    if (fs.existsSync(f)) buf = fs.readFileSync(f);
+    else if (m.fid && BOT_TOKEN) { // файл пропал после деплоя — достаём из Telegram
+      try { const g = await tgApi('getFile', { file_id: m.fid }); if (g.ok) { const r = await fetch('https://api.telegram.org/file/bot' + BOT_TOKEN + '/' + g.result.file_path); buf = Buffer.from(await r.arrayBuffer()); fs.writeFileSync(f, buf); } } catch (e) {}
+    }
+    if (!buf) return fail(res, 404, 'no_file');
+    const h = { 'Content-Type': m.mime, 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600' }, rg = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+    if (rg) { const st = rg[1] ? +rg[1] : 0, en = rg[2] ? Math.min(+rg[2], buf.length - 1) : buf.length - 1; if (st > en) { res.writeHead(416); return res.end(); }
+      res.writeHead(206, Object.assign(h, { 'Content-Range': 'bytes ' + st + '-' + en + '/' + buf.length, 'Content-Length': en - st + 1 })); return res.end(buf.subarray(st, en + 1)); }
+    h['Content-Length'] = buf.length; res.writeHead(200, h); res.end(buf);
+  }
+});
+
+/* ================= ГОЛОСОВЫЕ, ВСЯ МУЗЫКА, ЗАКРЕПЛЁННЫЕ ПОДАРКИ, ИСТОРИИ ================= */
+if (!db.voice) db.voice = {}; if (!db.stories) db.stories = [];
+const VOICE_DIR = path.join(DATA_DIR, 'voice'), STORY_DIR = path.join(DATA_DIR, 'stories'); fs.mkdirSync(VOICE_DIR, { recursive: true }); fs.mkdirSync(STORY_DIR, { recursive: true });
+async function tgKeep(buf, mime, cap, rec, name) { // копия файла в Telegram, чтобы пережить деплой
+  if (!BOT_TOKEN || !BACKUP_CHAT_ID) return;
+  try { const fd = new FormData(); fd.append('chat_id', BACKUP_CHAT_ID); fd.append('disable_notification', 'true'); fd.append('caption', cap); fd.append('document', new Blob([buf], { type: mime }), name);
+    const r = await (await fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendDocument', { method: 'POST', body: fd, signal: AbortSignal.timeout(60000) })).json();
+    if (r.ok) { rec.fid = r.result.document.file_id; save(); } } catch (e) { console.error('tgKeep', e.message); }
+}
+async function loadFile(dir, rec) {
+  const f = path.join(dir, rec.id); if (fs.existsSync(f)) return fs.readFileSync(f);
+  if (rec.fid && BOT_TOKEN) { try { const g = await tgApi('getFile', { file_id: rec.fid }); if (g.ok) { const buf = Buffer.from(await (await fetch('https://api.telegram.org/file/bot' + BOT_TOKEN + '/' + g.result.file_path)).arrayBuffer()); fs.writeFileSync(f, buf); return buf; } } catch (e) {} }
+  return null;
+}
+function sendBuf(req, res, buf, mime) {
+  const h = { 'Content-Type': mime, 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600' }, rg = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+  if (rg) { const st = rg[1] ? +rg[1] : 0, en = rg[2] ? Math.min(+rg[2], buf.length - 1) : buf.length - 1; if (st > en) { res.writeHead(416); return res.end(); }
+    res.writeHead(206, Object.assign(h, { 'Content-Range': 'bytes ' + st + '-' + en + '/' + buf.length, 'Content-Length': en - st + 1 })); return res.end(buf.subarray(st, en + 1)); }
+  h['Content-Length'] = buf.length; res.writeHead(200, h); res.end(buf);
+}
+const AUDIO_RE = /^audio\/(mpeg|mp3|mp4|m4a|x-m4a|aac|ogg|opus|wav|x-wav|webm|flac)$/;
+setInterval(() => { const t = now(); db.stories = db.stories.filter(s => { if (s.exp > t) return true; try { fs.unlinkSync(path.join(STORY_DIR, s.id)); } catch (e) {} return false; }); }, 3600e3).unref();
+Object.assign(routes, {
+  'POST /api/voice': async (req, res, u, q, b) => {
+    if (!limit('vc:' + u.id, 40, 600e3)) return fail(res, 429, 'too_many');
+    const mime = String(b.mime || '').toLowerCase().split(';')[0]; if (!AUDIO_RE.test(mime)) return fail(res, 400, 'bad_audio');
+    const buf = Buffer.from(String(b.data || ''), 'base64'); if (buf.length < 300 || buf.length > 4.5e6) return fail(res, 413, 'audio_big');
+    const v = { id: rid(9), uid: u.id, mime, size: buf.length, ts: now(), fid: '' }; fs.writeFileSync(path.join(VOICE_DIR, v.id), buf); db.voice[v.id] = v; save();
+    tgKeep(buf, mime, 'Голосовое от @' + u.user, v, 'voice.' + (mime.split('/')[1] || 'webm').replace(/[^a-z0-9]/g, '')); json(res, 200, { ok: 1, id: v.id });
+  },
+  'GET /api/voice/file': async (req, res, u, q) => {
+    const v = db.voice[q.get('id')]; if (!v) return fail(res, 404, 'no_file');
+    const buf = await loadFile(VOICE_DIR, v); if (!buf) return fail(res, 404, 'no_file'); sendBuf(req, res, buf, v.mime);
+  },
+  'GET /api/music/all': async (req, res, u, q) => {
+    const k = String(q.get('q') || '').toLowerCase().slice(0, 40);
+    let l = Object.values(db.music).map(m => { const o = db.users[m.uid]; return Object.assign(musicOut(m), { name: o ? o.name : '', user: o ? o.user : '' }); });
+    if (k) l = l.filter(m => (m.title + ' ' + m.name + ' ' + m.user).toLowerCase().includes(k));
+    l.sort((a, b) => b.ts - a.ts); json(res, 200, { tracks: l.slice(0, 300) });
+  },
+  'POST /api/eco/pin': async (req, res, u, q, b) => {
+    const it = db.items[b.item]; if (!it || it.owner !== u.id) return ecoErr(res, 'no_item', 404);
+    u.pins = (u.pins || []).filter(x => db.items[x] && db.items[x].owner === u.id && x !== it.id);
+    if (b.on !== false) { if (u.pins.length >= 9) return ecoErr(res, 'pin_limit'); u.pins.push(it.id); }
+    save(); json(res, 200, { ok: 1, pins: u.pins });
+  },
+  'GET /api/eco/user-gifts': async (req, res, u, q) => {
+    const t = db.users[q.get('uid') || u.id]; if (!t) return fail(res, 404, 'no_user');
+    const pins = (t.pins || []).filter(x => db.items[x] && db.items[x].owner === t.id);
+    json(res, 200, { pins, items: pins.map(x => itemOut(db.items[x])) });
+  },
+  'POST /api/story': async (req, res, u, q, b) => {
+    if (!isPrem(u)) return fail(res, 403, 'need_premium');
+    if (!limit('st:' + u.id, 15, 3600e3)) return fail(res, 429, 'too_many');
+    if (db.stories.filter(s => s.uid === u.id).length >= 12) return fail(res, 400, 'story_limit');
+    const hex = x => /^#[0-9a-f]{6}$/i.test(x) ? x : '';
+    const st = { id: rid(8), uid: u.id, ts: now(), exp: now() + 24 * 36e5, t: clip(b.t, 400), emo: [...String(b.emo || '')].slice(0, 2).join(''), c1: hex(b.c1) || '#e5484d', c2: hex(b.c2) || '#7a1f3d', col: hex(b.col) || '#ffffff', fs: Math.max(16, Math.min(48, +b.fs || 28)), img: 0, views: [] };
+    if (typeof b.img === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(b.img) && b.img.length <= 420e3) { fs.writeFileSync(path.join(STORY_DIR, st.id), Buffer.from(b.img.split(',')[1], 'base64')); st.img = 1; st.imt = b.img.slice(5, b.img.indexOf(';')); }
+    if (!st.t && !st.img && !st.emo) return fail(res, 400, 'empty');
+    db.stories.push(st); save(); for (const c of contacts.get(u.id) || []) emit(c, 'eco', { t: now() }); json(res, 200, { ok: 1, id: st.id });
+  },
+  'GET /api/stories': async (req, res, u) => {
+    const t = now(), vis = new Set([u.id, ...(contacts.get(u.id) || [])]), by = {};
+    for (const s of db.stories) if (s.exp > t && vis.has(s.uid)) (by[s.uid] = by[s.uid] || []).push(s);
+    const list = Object.keys(by).map(id => { const o = db.users[id]; return { uid: id, name: o.name, user: o.user, photo: o.photo || '', items: by[id].sort((a, b) => a.ts - b.ts).map(s => ({ id: s.id, ts: s.ts, t: s.t, emo: s.emo, c1: s.c1, c2: s.c2, col: s.col, fs: s.fs, img: s.img, seen: s.views.includes(u.id), n: s.uid === u.id ? s.views.length : 0 })) }; });
+    list.sort((a, b) => (a.uid === u.id ? -1 : b.uid === u.id ? 1 : 0)); json(res, 200, { list });
+  },
+  'GET /api/story/img': async (req, res, u, q) => {
+    const s = db.stories.find(x => x.id === q.get('id')); if (!s || !s.img) return fail(res, 404, 'no_file');
+    try { sendBuf(req, res, fs.readFileSync(path.join(STORY_DIR, s.id)), s.imt || 'image/jpeg'); } catch (e) { fail(res, 404, 'no_file'); }
+  },
+  'POST /api/story/view': async (req, res, u, q, b) => { const s = db.stories.find(x => x.id === b.id); if (s && s.uid !== u.id && !s.views.includes(u.id)) { s.views.push(u.id); save(); } json(res, 200, { ok: 1 }); },
+  'POST /api/story/del': async (req, res, u, q, b) => { const s = db.stories.find(x => x.id === b.id); if (!s || (s.uid !== u.id && !isAdmin(u))) return fail(res, 404, 'no_item'); s.exp = 0; try { fs.unlinkSync(path.join(STORY_DIR, s.id)); } catch (e) {} db.stories = db.stories.filter(x => x !== s); save(); json(res, 200, { ok: 1 }); }
+});
+
 function events(req, res, u, q) {
   res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no', 'Access-Control-Allow-Origin': ORIGIN });
   res.write('retry: 2500\n\n');
@@ -722,7 +875,7 @@ const server = http.createServer(async (req, res) => {
     if (!h) return fail(res, 404, 'not_found');
     const u = PUBLIC_ROUTES.has(key) ? null : auth(req, urlObj);
     if (!PUBLIC_ROUTES.has(key) && !u) return fail(res, 401, 'auth');
-    const b = req.method === 'POST' ? await body(req, key === 'POST /api/admin/import' ? 60e6 : undefined) : {};
+    const b = req.method === 'POST' ? await body(req, key === 'POST /api/admin/import' ? 60e6 : key === 'POST /api/music' ? 9e6 : key === 'POST /api/voice' ? 6e6 : undefined) : {};
     await h(req, res, u, urlObj.searchParams, b);
   } catch (e) {
     if (e && e.code && e.msg) return fail(res, e.code, e.msg);
