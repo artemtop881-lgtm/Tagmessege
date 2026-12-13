@@ -224,6 +224,82 @@ h1{letter-spacing:.3px}
 #minip.on{display:flex}body:has(#chat.open) #minip{display:none!important}
 #minip .mi small{display:block;opacity:.7;font-size:12px}
 .mi small{display:block}
+
+/* ===== пузыри с подарками (стекло, как в Telegram) ===== */
+.obi{position:relative;box-sizing:border-box;width:100%;aspect-ratio:1;border-radius:50%;padding:17%;border:1px solid rgba(255,255,255,.38);
+  background:radial-gradient(circle at 50% 50%,rgba(150,210,255,.05) 52%,rgba(160,215,255,.28) 74%,rgba(255,255,255,.55) 100%);
+  box-shadow:inset 0 0 10px rgba(255,255,255,.3),inset -5px -7px 14px rgba(120,190,255,.28),inset 5px 6px 12px rgba(255,140,220,.16),0 8px 18px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);display:grid;place-items:center}
+.obi::before{content:"";position:absolute;left:16%;top:11%;width:30%;height:20%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:rotate(-30deg);pointer-events:none;z-index:2}
+.obi::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,rgba(255,120,200,.22),rgba(120,220,255,.22),rgba(180,255,170,.18),rgba(255,230,120,.2),rgba(255,120,200,.22));-webkit-mask:radial-gradient(circle,transparent 62%,#000 75%);mask:radial-gradient(circle,transparent 62%,#000 75%);pointer-events:none;animation:obir 9s linear infinite}
+@keyframes obir{to{transform:rotate(360deg)}}
+.obi.fl{animation:obfl 4.6s ease-in-out infinite}@keyframes obfl{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.obl{position:relative;z-index:1;width:100%;display:grid;place-items:center}.obl .ef img{filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.ec.rc{background:radial-gradient(circle at 50% 28%,#44568f,#171d3a 75%);aspect-ratio:.82}
+.ec.rc.big{width:210px;aspect-ratio:1}
+.ec.rc .rcb{position:absolute;left:12%;right:12%;top:8%}
+.ec.rc.big .rcb{left:14%;right:14%;top:12%}
+.ec.rc .ecn{bottom:12px}.ec.rc.mini .rcb{left:8%;right:8%;top:10%}
+.tgc.rcm{background:radial-gradient(circle at 50% 24%,#4a5d9c,#161c38 80%)}.tgc.rcm .rcbig{width:132px;margin:0 auto 6px}
+.ecg .ec.rc{color:#fff}
+/* профиль как в Telegram: орбита, статус, пилюли */
+.hero.orbit{text-align:center}
+.hero.orbit .hero-top{position:relative;justify-content:center;padding:44px 0 30px}
+.hero.orbit .music{position:absolute;left:0;top:0;max-width:52%;z-index:3}
+.hero.orbit .name{justify-content:center;margin-top:8px}
+.hero .orb1{position:absolute;left:4px;top:56px;z-index:2;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.hero .nst{display:inline-grid;width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px #ff6a73}
+.hero .hbals{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.hbal{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.33);color:inherit;border-radius:16px;padding:7px 14px;font-weight:800;font-size:14px;transition:transform .15s}
+.hbal:active{transform:scale(.93)}.hbal .toni{width:1.05em;height:1.05em;color:#58b8ff}
+.vh{text-transform:uppercase;letter-spacing:.08em;font-size:14px!important;opacity:.85}
+/* карты кошелька */
+.wcards{display:grid;gap:12px;margin-bottom:12px}.wcw{display:block;width:100%;text-align:left;padding:0;border-radius:24px;transition:transform .15s}.wcw:active{transform:scale(.98)}
+.wcd{position:relative;aspect-ratio:1.66;border-radius:26px;overflow:hidden;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26),0 14px 30px -12px rgba(0,0,0,.7)}
+.wcd .wcd-t{position:absolute;left:7%;top:10%;font:700 13px var(--font-d);letter-spacing:.32em;opacity:.9}
+.wcd .wcd-ic{position:absolute;right:7%;top:8%;width:34px;height:34px;display:grid;place-items:center;font-size:26px;color:#fff}.wcd .wcd-ic .toni{width:100%;height:100%}
+.wcd .wcd-a{position:absolute;left:7%;top:36%;display:flex;align-items:baseline;gap:8px;font:700 32px/1 var(--font-d);white-space:nowrap}.wcd .wcd-a .toni{width:1.1em;height:1em;align-self:center}.wcd .wcd-a i{font-style:normal;opacity:.8;font-size:.62em}
+.wcd .wcd-r{position:absolute;left:7%;top:60%;font:600 15px var(--font-d);opacity:.85}
+.wcd .wcd-n{position:absolute;left:7%;bottom:9%;font:700 14px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wcd-sp{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px);-webkit-mask:linear-gradient(120deg,transparent 30%,#000);mask:linear-gradient(120deg,transparent 30%,#000)}
+.d-ocean{background:conic-gradient(from 20deg at 50% 50%,#1b8df2,#0a6ad6,#2e9ef8,#0b72de,#2396f5,#0966d0,#2a9af6,#0b70dc,#1b8df2)}
+.d-ocean::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 8% 30%,#fff,transparent 60%),radial-gradient(2px 2px at 20% 64%,#fff,transparent 60%),radial-gradient(2px 2px at 74% 34%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 78% 56%,#fff,transparent 60%),radial-gradient(2px 2px at 83% 90%,#fff,transparent 60%);animation:tsp 3s ease-in-out infinite alternate}
+@keyframes tsp{from{opacity:.35}to{opacity:1}}
+.d-gold{background:radial-gradient(120% 90% at 85% 5%,#b79a58,transparent 60%),linear-gradient(135deg,#34373d,#1a1c20)}
+.d-graphite{background:radial-gradient(100% 80% at 20% 0%,#4a4f59,transparent 60%),linear-gradient(135deg,#2b2e34,#121418)}
+.d-metal{background:linear-gradient(120deg,#6f7480,#d5d9e0 38%,#8d929c 62%,#5e636e);color:#16181c}.d-metal .wcd-ic{color:#16181c}.d-metal .toni{color:#16181c}
+.d-ceramic{background:linear-gradient(135deg,#f6f2ea,#d9d1c3);color:#2a2620}.d-ceramic .wcd-ic{color:#2a2620}.d-ceramic .toni{color:#2a2620}
+.ctabs{display:flex;justify-content:center;gap:40px;margin:2px 0 14px}.ctabs button{padding:8px 4px;font:700 16px var(--font-d);color:var(--mute);border-bottom:2px solid transparent}.ctabs button.on{color:var(--fg);border-color:#2ea6ff}
+.cdz{display:block;width:100%;text-align:center;color:var(--mute);font:600 17px var(--font-d);padding:14px 0 4px}
+.tnote{text-align:center;color:var(--mute);font-size:13px;margin:-4px 10px 10px}
+.tgo{display:block;width:100%;margin-top:14px;padding:14px;border-radius:26px;background:#2ea6ff;color:#fff;font:800 16px var(--font-d);box-shadow:0 0 0 3px rgba(46,166,255,.18);transition:transform .15s}.tgo:active{transform:scale(.96)}.tgo.alt{background:var(--surface2);color:var(--fg);box-shadow:none}
+.cdsw{flex:none;width:44px;height:28px;border-radius:8px;display:inline-block}.cdsw.d-ocean::after{display:none}
+.wact.w4{grid-template-columns:repeat(4,1fr)}.wact.w4 button{font-size:12px}
+/* крафт как в Telegram */
+.crs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.crs>.f,.crs .crslot{position:relative;aspect-ratio:.9;border-radius:18px}
+.crs .crslot{border:2px dashed rgba(255,255,255,.22);display:grid;place-items:center;font-size:26px;color:var(--mute)}
+.crs .f{padding:0;overflow:hidden}.crs .f .ec{height:100%;aspect-ratio:auto}.crp{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);color:#fff;font:800 11px/1.6 var(--font-d);text-align:center;z-index:5}
+.crc{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.crr{--p:0;width:78px;height:78px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff6a73 calc(var(--p) * 1%),var(--surface2) 0);transition:background .3s}
+.crr b{width:62px;height:62px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 19px var(--font-d)}
+.cro{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cro span{font:700 12px var(--font-d);background:var(--surface2);border-radius:10px;padding:3px 8px}
+.crov{position:fixed;inset:0;z-index:70;background:rgba(5,8,20,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;animation:ecpop .25s}
+.crbox{width:min(360px,100%);text-align:center;color:#fff}
+.cst{position:relative;height:270px;display:grid;place-items:center;perspective:700px;border-radius:26px;overflow:hidden;background:radial-gradient(circle,#2c2c44,#0a0a12);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cube{position:relative;width:132px;height:132px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(24deg)}
+.cube>div{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#111;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 0 26px rgba(160,140,255,.35)}
+.cube>div .ec{height:100%;width:100%;aspect-ratio:auto;border-radius:0;animation:none}
+.cube.spin{animation:cspin 1.6s linear infinite}
+@keyframes cspin{from{transform:rotateX(-18deg) rotateY(0) scale(1.1)}to{transform:rotateX(342deg) rotateY(720deg) scale(1.2)}}
+.cube.boom>div{transition:transform .9s cubic-bezier(.2,.7,.3,1),opacity .9s;opacity:0}
+.cube.boom>div:nth-child(1){transform:translateZ(260px) rotateZ(30deg)!important}.cube.boom>div:nth-child(2){transform:translateZ(-260px)!important}.cube.boom>div:nth-child(3){transform:translateX(220px)!important}.cube.boom>div:nth-child(4){transform:translateX(-220px)!important}.cube.boom>div:nth-child(5){transform:translateY(-220px)!important}.cube.boom>div:nth-child(6){transform:translateY(220px)!important}
+.cring{position:absolute;left:50%;top:50%;width:236px;height:236px;margin:-118px 0 0 -118px;border-radius:50%;border:2px solid rgba(255,255,255,.16);animation:cring 2.4s linear infinite;pointer-events:none}
+.cring::before{content:'';position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(190,170,255,.9)}
+.cring.b{width:200px;height:200px;margin:-100px 0 0 -100px;animation:cringb 1.7s linear infinite}
+@keyframes cring{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes cringb{from{transform:rotateY(64deg) rotateX(20deg) rotateZ(360deg)}to{transform:rotateY(64deg) rotateX(20deg) rotateZ(0)}}
+.cfl{position:absolute;inset:0;background:radial-gradient(circle,#fff,rgba(255,255,255,0) 70%);opacity:0;pointer-events:none}.cfl.on{animation:cfl .8s ease-out}
+@keyframes cfl{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
 </style></head><body>
 <title>Taggram</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E">
@@ -2282,7 +2358,7 @@ render();
 updCompInit();
 function updCompInit(){$('#smbtn').innerHTML=I('mic')}
 
-/* ===== Taggram v7 ===== */
+/* ===== Taggram v8 ===== */
 /* Taggram · клиент экономики (подключается сервером автоматически). Всё хранится на сервере: баланс ★/грамм, подарки, маркет, крафт, Premium. */
 (()=>{
 if(window.__eco)return;window.__eco={A,get S(){return S},ON,get tab(){return tab},get openId(){return openId},get E(){return E}};
@@ -2292,7 +2368,7 @@ const n0=n=>Number(n||0).toLocaleString('en-US');
 const tonS=x=>String(+(+x||0).toFixed(2));
 const STAR='<i class="st">★</i>',DIA='<i class="dm">💎</i>';
 const money=(cur,p)=>cur==='ton'?DIA+tonS(p):STAR+n0(p);
-Object.assign(ERR,{no_stars:'Не хватает звёзд',no_ton:'Не хватает грамм',bad_code:'Неверный код',code_expired:'Код устарел — получите новый в боте',no_phone:'Этот номер не найден: сначала откройте бота и поделитесь номером',sold:'Уже продано',own:'Это ваш подарок',listed:'Подарок выставлен на маркет — снимите его с продажи',need_premium:'Нужен Premium',bad_price:'Неверная цена',bad_amount:'Неверная сумма или адрес',no_item:'Подарок не найден',need_items:'Выберите минимум 2 подарка',too_early:'Бонус уже получен, зайдите позже',gift_forbidden:'Подарки отправляются через магазин подарков',bad_emoji:'Нужен эмодзи',forbidden:'Нет доступа'});
+Object.assign(ERR,{collectible_only:'Коллекционные подарки (NFT) не продаются в магазине — их можно купить на маркете',reg_no_market:'Обычные подарки нельзя продать на маркете',no_stars:'Не хватает звёзд',no_ton:'Не хватает грамм',bad_code:'Неверный код',code_expired:'Код устарел — получите новый в боте',no_phone:'Этот номер не найден: сначала откройте бота и поделитесь номером',sold:'Уже продано',own:'Это ваш подарок',listed:'Подарок выставлен на маркет — снимите его с продажи',need_premium:'Нужен Premium',bad_price:'Неверная цена',bad_amount:'Неверная сумма или адрес',no_item:'Подарок не найден',need_items:'Выберите минимум 2 подарка',too_early:'Бонус уже получен, зайдите позже',gift_forbidden:'Подарки отправляются через магазин подарков',bad_emoji:'Нужен эмодзи',forbidden:'Нет доступа'});
 const bad=e=>toast(ERR[e&&e.error]||(e&&e.net?'Нет связи с сервером':'Что-то пошло не так'));
 const api=(p,b)=>onApi(p,b);
 const logged=()=>{if(ON.tok&&ON.me)return true;toast('Войдите в аккаунт');return false};
@@ -2321,15 +2397,19 @@ setInterval(()=>{if(ON.es&&!ON.es.__eco){ON.es.__eco=1;ON.es.addEventListener('e
 /* ---------- карточка подарка ---------- */
 const FX={float:1,bounce:1,pulse:1,glow:1,wobble:1,sway:1,rainbow:1,shake:1,glitch:1,flip:1,ghost:1,flipglow:1};
 const fxOf=md=>FX[md.fx]?md.fx:'float';
-const tier=it=>{const r=Math.min(it.md.r,it.bd.r,it.sy.r);return r<=4.5?['leg','Легенда']:r<=8?['epic','Эпик']:r<=14?['rare','Редкий']:null};
+const tier=it=>{if(!it.md)return null;const r=Math.min(it.md.r,it.bd.r,it.sy.r);return r<=4.5?['leg','Легенда']:r<=8?['epic','Эпик']:r<=14?['rare','Редкий']:null};
 const artFx=it=>`<div class="ea" style="filter:hue-rotate(${+it.md.hr||0}deg) drop-shadow(0 8px 8px rgba(0,0,0,.35))"><div class="ef fx-${fxOf(it.md)}">${art(it.g)}</div></div>`;
+const TONI='<svg class="toni" viewBox="12 13.5 32 32" aria-hidden="true"><path fill="currentColor" d="M37.56 15.63H18.44c-3.52 0-5.74 3.79-3.98 6.86l11.8 20.45c.77 1.34 2.7 1.34 3.47 0l11.8-20.45c1.77-3.06-.45-6.86-3.97-6.86zM26.25 36.8l-2.57-4.97-6.2-11.09c-.41-.71.1-1.62.96-1.62h7.81V36.8zm12.26-16.06l-6.2 11.1-2.57 4.96V19.12h7.81c.86 0 1.37.91.96 1.62z"/></svg>';
+const REGFX={g_heart:'pulse',g_bear:'bounce',m_2:'wobble',g_rose:'sway',g_cake:'glow',m_5:'sway',g_rocket:'shake',g_cup:'glow',g_ring:'pulse'};
+const bubble=(slug,o)=>{o=o||{};const sz=o.size?`width:${o.size}px;height:${o.size}px;`:'';return`<div class="obi${o.cls?' '+o.cls:''}" style="${sz}${o.delay?'animation-delay:'+o.delay+'ms;':''}"><div class="obl"><div class="ef fx-${o.fx||REGFX[slug]||'float'}">${art(slug)}</div></div></div>`};
+function regCard(it,o){o=o||{};const t=o.tag||'div';return`<${t} class="ec rc${o.big?' big':''}${o.mini?' mini':''}${o.sel?' sel':''}" style="${o.delay?'animation-delay:'+o.delay+'ms':''}" ${o.attrs||''}><div class="rcb">${bubble(it.g,{cls:'fl'})}</div>${o.ck?'<span class="ck">✓</span>':''}${o.name===0?'':`<span class="ecn" style="bottom:${o.price?44:12}px">${esc(gname(it.g))}</span>`}${o.price?`<span class="ecp">${o.price}</span>`:''}</${t}>`}
 function pat(sy){let P=[];for(let i=0;i<7;i++){const a=i/7*6.283+.3;P.push([100+58*Math.cos(a),104+66*Math.sin(a)])}for(let i=0;i<11;i++){const a=i/11*6.283;P.push([100+90*Math.cos(a),104+100*Math.sin(a)])}
   return`<svg class="np" viewBox="0 0 200 208" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P.map(p=>`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="19" text-anchor="middle" dominant-baseline="central" fill="#fff" opacity=".25">${esc(sy.e)}</text>`).join('')}</svg>`}
-function card(it,o){o=o||{};
+function card(it,o){o=o||{};if(it.reg)return regCard(it,o);
   const c=`--c1:${esc(it.bd.c1)};--c2:${esc(it.bd.c2)}`;
   const tr=tier(it);
   return`<${o.tag||'div'} class="ec${o.mini?' mini':''}${o.big?' big':''}${o.sel?' sel':''}${tr?' t-'+tr[0]:''}" style="${c}${o.delay?';animation-delay:'+o.delay+'ms':''}" ${o.attrs||''}>${pat(it.sy)}${artFx(it)}${tr&&!o.mini?`<span class="ecb">${tr[1]}</span>`:''}${o.ck?'<span class="ck">✓</span>':''}<span class="ecr"><span>#${n0(it.num)}</span></span>${o.name?`<span class="ecn">${esc(gname(it.g))}</span>`:''}${o.price?`<span class="ecp">${o.price}</span>`:''}</${o.tag||'div'}>`}
-const rows=it=>`<div class="card" style="margin:12px 0;padding:6px 14px"><div class="kv"><b>${esc(it.md.n)} <small class="mute">· анимация</small></b><small>Модель · ${it.md.r}%</small></div><div class="kv"><b>${esc(it.bd.n)}</b><small>Фон · ${it.bd.r}%</small></div><div class="kv"><b>${esc(it.sy.e)} ${esc(it.sy.n)}</b><small>Узор · ${it.sy.r}%</small></div><div class="kv"><b>#${n0(it.num)}</b><small>Номер в коллекции (уникальный)</small></div>${it.sn?`<div class="kv"><b>№ ${n0(it.sn)}</b><small>Серийный номер</small></div>`:''}</div>`;
+const rows=it=>it.reg?'':`<div class="card" style="margin:12px 0;padding:6px 14px"><div class="kv"><b>${esc(it.md.n)} <small class="mute">· анимация</small></b><small>Модель · ${it.md.r}%</small></div><div class="kv"><b>${esc(it.bd.n)}</b><small>Фон · ${it.bd.r}%</small></div><div class="kv"><b>${esc(it.sy.e)} ${esc(it.sy.n)}</b><small>Узор · ${it.sy.r}%</small></div><div class="kv"><b>#${n0(it.num)}</b><small>Номер в коллекции (уникальный)</small></div>${it.sn?`<div class="kv"><b>№ ${n0(it.sn)}</b><small>Серийный номер</small></div>`:''}</div>`;
 
 /* подмена старой NFT-карточки на серверную */
 const _nft=nftHTML;nftHTML=function(x,mini){return x&&x.nft&&x.nft.uid?card(x.nft,{mini:mini,tag:'div'}):_nft(x,mini)};
@@ -2343,6 +2423,7 @@ msgsHTML=function(c){
     const m=c.msgs.find(x=>x.id===el.dataset.mid);if(!m||!m.gn||!m.gn.uid)return;
     const n=m.gn,mine=m.f==='me',meta=el.querySelector('i:last-child');
     el.classList.add('tgm');
+    if(n.reg){el.innerHTML=`<div class="tgc rcm"><div class="rcbig">${bubble(n.g,{size:124})}</div><h5>${mine?'Подарок для '+esc(c.name):'Подарок от '+esc(c.name)}</h5><div class="sub">${esc(gname(n.g))}</div>${m.t?`<p class="note">${esc(m.t)}</p>`:''}<button class="go" data-a="viewgift" data-mid="${esc(m.id)}">Посмотреть</button>${meta?meta.outerHTML:''}</div>`;return}
     el.innerHTML=`<div class="tgc" style="--c1:${esc(n.bd.c1)};--c2:${esc(n.bd.c2)}">${pat(n.sy)}<span class="ecr"><span>подарок</span></span>
       ${artFx(n).replace('class="ea"','class="ea gbox"')}
       <h5>${mine?'Подарок для '+esc(c.name):'Подарок от '+esc(c.name)}</h5><div class="sub">${esc(gname(n.g))} #${n0(n.num)}</div>
@@ -2351,7 +2432,7 @@ msgsHTML=function(c){
   });
   return t.innerHTML;
 };
-document.addEventListener('click',e=>{const b=e.target.closest('.tgc .ea');if(!b)return;const r=b.getBoundingClientRect();try{nyPuff(r.left+r.width/2,r.top+r.height/2,14,70,['✦','✧','★','❄'],900)}catch(x){}if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}});
+document.addEventListener('click',e=>{const b=e.target.closest('.tgc .ea,.tgc .obi');if(!b)return;const r=b.getBoundingClientRect();try{nyPuff(r.left+r.width/2,r.top+r.height/2,14,70,['✦','✧','★','❄'],900)}catch(x){}if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}});
 
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.ec,.tgc');
   if(window.__tl&&window.__tl!==c){window.__tl.style.transform='';window.__tl=null}
@@ -2384,18 +2465,17 @@ shopSheet=function(){
   ovPush({title:'Подарок для '+to.name,body:shopBody,chips:null,load:async()=>{try{await catalog();ovRender()}catch(e){bad(e)}}});
 };
 function shopBody(){
-  const tabs=[['all','Все'],['mine','Мои'],['coll','Коллекционные']];
-  let h=`<div class="etabs">${tabs.map(([k,n])=>`<button class="${SH.tab===k?'on':''}" data-a="shoptab" data-k="${k}">${n}</button>`).join('')}</div>`;
+  const tabs=SH.to?[['all','Все'],['mine','Мои']]:[];
+  let h=tabs.length?`<div class="etabs">${tabs.map(([k,n])=>`<button class="${SH.tab===k?'on':''}" data-a="shoptab" data-k="${k}">${n}</button>`).join('')}</div>`:'';
   if(!E.cat)return h+'<div class="eempty">Загрузка…</div>';
   if(SH.tab==='all'){
-    const list=E.cat.filter(g=>SH.cat==='all'||g.c===SH.cat);
-    h+=`<div class="ech" style="padding:0 0 10px">${NYCH.map(([c,e,n])=>`<button class="${SH.cat===c?'on':''}" data-a="shopcat" data-c="${c}">${e} ${n}</button>`).join('')}</div>`;
-    h+=`<div class="ecg">${list.map((g,i)=>`<button class="ec plain" data-a="giftbuy" data-id="${esc(g.id)}" style="animation-delay:${Math.min(i,12)*25}ms"><div class="ea">${art(g.id)}</div><span class="ecp">${STAR}${n0(g.p)}</span></button>`).join('')}</div>`;
+    const list=E.cat.filter(g=>g.reg);
+    h+=`<div class="mute" style="text-align:center;font-size:13px;margin:0 0 10px">Обычные подарки. Улучшите подарок до NFT в профиле или купите NFT на маркете.</div><div class="ecg">${list.map((g,i)=>`<button class="ec rc" data-a="giftbuy" data-id="${esc(g.id)}" style="animation-delay:${i*30}ms"><div class="rcb">${bubble(g.id,{cls:'fl'})}</div><span class="ecn" style="bottom:44px">${esc(g.n)}</span><span class="ecp">${STAR}${n0(g.p)}</span></button>`).join('')}</div>`;
   }else if(SH.tab==='mine'){
-    const mine=(E.me?E.me.items:[]).filter(i=>!i.list);
-    h+=mine.length?`<div class="ecg">${mine.map((i,k)=>card(i,{tag:'button',name:1,attrs:`data-a="giftgive" data-uid="${esc(i.uid)}"`,delay:k*25})).join('')}</div>`:'<div class="eempty">У вас пока нет подарков.<br>Купите их здесь или на маркете.</div>';
+    const mine=(E.me?E.me.items:[]).filter(i=>!i.list&&i.reg);
+    h+=mine.length?`<div class="ecg">${mine.map((i,k)=>card(i,{tag:'button',name:1,attrs:`data-a="giftgive" data-uid="${esc(i.uid)}"`,delay:k*25})).join('')}</div>`:'<div class="eempty">У вас пока нет обычных подарков.<br>Купите их на вкладке «Все».</div>';
   }else{
-    h+=`<div class="ecg">${E.cat.map((g,i)=>`<button class="ec plain" data-a="collopen" data-id="${esc(g.id)}" style="animation-delay:${Math.min(i,12)*25}ms"><div class="ea">${art(g.id)}</div><span class="ecr mk"><span>маркет</span></span><span class="ecp">${g.m?(g.m.stars?STAR+n0(g.m.stars)+'+':DIA+tonS(g.m.ton)+'+'):'—'}</span></button>`).join('')}</div>`;
+    h+=`<div class="ecg">${[...E.cat].sort((a,b)=>(b.m?1:0)-(a.m?1:0)).map((g,i)=>`<button class="ec plain" data-a="collopen" data-id="${esc(g.id)}" style="animation-delay:${Math.min(i,12)*25}ms"><div class="ea">${art(g.id)}</div><span class="ecr mk"><span>маркет</span></span><span class="ecp">${g.m?(g.m.stars?STAR+n0(g.m.stars)+'+':DIA+tonS(g.m.ton)+'+'):'—'}</span></button>`).join('')}</div>`;
   }
   return h;
 }
@@ -2424,6 +2504,8 @@ function mkBody(){
 /* ---------- карточка конкретного подарка ---------- */
 let CUR=null;
 function itemSheet(it,mine){
+  if(it.reg){const own=mine||(E.me&&E.me.items.some(x=>x.uid===it.uid));CUR=it;
+    return sheet(`<div style="text-align:center">${regCard(it,{big:1,name:0})}<h3 style="margin:12px 0 2px">${esc(gname(it.g))}</h3><div class="mute">Обычный подарок${it.from?' · от '+esc(it.from):''}</div></div>${own?`<button class="btn" style="width:100%;margin-top:14px" data-a="iupg">✨ Улучшить до NFT · ${n0((E.me&&E.me.cfg.upgradeStars)||5000)} ★</button><div class="btns" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-a="isellreg">Продать за ${n0(Math.floor((it.p||0)*((E.me&&E.me.cfg.sellReg)||.8)))} ★</button><button class="btn ghost" style="flex:1" data-a="ipin">${UG.pins.includes(it.uid)?'Убрать из витрины':'В витрину'}</button></div><button class="btn ghost" style="width:100%;margin-top:8px" data-a="isend">Отправить другу</button><div class="mute" style="font-size:12px;margin-top:8px;text-align:center">Улучшение даёт уникальный NFT: случайные модель, фон, узор и номер. NFT можно продавать на маркете и крафтить.</div>`:''}`)}
   CUR=it;const own=mine||(E.me&&E.me.items.some(x=>x.uid===it.uid)),g=gname(it.g);
   const l=it.list;
   let btns='';
@@ -2442,8 +2524,8 @@ views.wallet=function(){
   const prem=m.prem>Date.now(),until=new Date(m.prem).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
   const canDaily=Date.now()-(m.dailyAt||0)>20*36e5;
   return`<h1>Кошелёк</h1>
-  <div class="wbal"><div>${STAR}<b>${n0(m.stars)}</b><small>Звёзды</small></div><div>${DIA}<b>${tonS(m.ton)}</b><small>Грамм</small></div></div>
-  <div class="wact"><button data-a="wdep"><span>⬇️</span>Пополнить</button><button data-a="wconv"><span>🔁</span>Грамм → ★</button><button data-a="wsup"><span>💬</span>Поддержка</button></div>
+  <div class="wcards"><button class="wcw" data-a="gcard" data-k="ton">${walletCard('ton')}</button><button class="wcw" data-a="gcard" data-k="stars">${walletCard('stars')}</button></div>
+  <div class="wact w4"><button data-a="wdep"><span>⬇️</span>Пополнить</button><button data-a="gcard" data-k="ton"><span>🔁</span>Обмен</button><button data-a="csend" data-k="stars"><span>📤</span>Отправить</button><button data-a="wsup"><span>💬</span>Поддержка</button></div>
   <div class="prem"><h3>✨ Taggram Premium</h3><p>${prem?'Активен до '+until+'. Эмодзи-статус рядом с именем виден всем.':'Эмодзи-статус рядом с именем, значок и фон профиля. '+m.cfg.premiumTon+' грамм на 30 дней.'}</p>
     <button class="btn" data-a="wprem">${prem?'Продлить':'Купить'} · ${m.cfg.premiumTon} грамм</button> <button class="btn" data-a="wprem" data-pay="stars" style="background:rgba(255,255,255,.25);color:#fff">или ${n0(m.cfg.premiumStars)} ★</button>
     ${prem?`<div class="emo">${EMO.map(e=>`<button class="${m.emo===e?'on':''}" data-a="wemo" data-e="${e}">${e}</button>`).join('')}<button data-a="wemo" data-e="">✕</button></div>`:''}</div>
@@ -2454,16 +2536,20 @@ const copy=t=>{try{navigator.clipboard.writeText(t);toast('Скопирован�
 
 /* ---------- крафт ---------- */
 let CR={sel:new Set(),busy:0};
-const CH={2:40,3:60,4:75,5:85};
+const crC=i=>{const avg=(i.md.r+i.bd.r+i.sy.r)/3;return Math.round(Math.max(10,Math.min(30,30-avg*5)))};
+const crSame=l=>l.length>1&&l.every(x=>x.g===l[0].g);
+const crChance=l=>l.length<2?0:Math.min(95,l.reduce((a,x)=>a+crC(x),0)+(crSame(l)?10:0));
 function openCraft(pre){
   if(!logged())return;CR={sel:new Set(pre?[pre]:[]),busy:0};
-  ovPush({title:'Крафт подарков',sub:'Объедините 2–5 подарков',body:craftBody});
+  ovPush({title:'Крафт подарков',sub:'Объедините 2–4 NFT',body:craftBody});
 }
 function craftBody(){
-  const my=(E.me?E.me.items:[]).filter(i=>!i.list),n=CR.sel.size;
-  const info=`<div class="card" style="padding:12px 14px;margin-bottom:12px"><b>${n>=2?'Шанс успеха: '+CH[n]+'%':'Выберите минимум 2 подарка'}</b><div class="mute" style="font-size:13px;margin-top:4px">Чем больше подарков, тем выше шанс и выше редкость атрибутов нового подарка. При неудаче сгорает один случайный подарок из выбранных, остальные вернутся.</div></div>`;
-  if(CR.busy)return`<div class="eempty"><div class="ecspin" style="font-size:64px">⚗️</div>Крафтим…</div>`;
-  return info+(my.length?`<div class="ecpick">${my.map(i=>card(i,{tag:'button',name:1,sel:CR.sel.has(i.uid),ck:CR.sel.has(i.uid),attrs:`data-a="crsel" data-uid="${esc(i.uid)}"`})).join('')}</div><button class="btn more" data-a="crgo" ${n>=2?'':'disabled'}>Скрафтить (${n})</button>`:'<div class="eempty">Нет подарков для крафта.</div>')}
+  const my=(E.me?E.me.items:[]).filter(i=>!i.list&&!i.reg),ins=[...CR.sel].map(id=>my.find(x=>x.uid===id)).filter(Boolean),n=ins.length,ch=crChance(ins);
+  return`<div class="mute" style="font-size:13px;margin-bottom:6px">Объедините от 2 до 4 коллекционных подарков. Чем они реже, тем выше шанс. Новый подарок будет из одной из выбранных коллекций и унаследует их свойства. <b>При неудаче все выбранные подарки сгорают.</b></div>
+  <div class="crs">${[0,1,2,3].map(i=>{const x=ins[i];return x?`<button class="f" data-a="crsel" data-uid="${esc(x.uid)}">${card(x,{mini:1})}<span class="crp">+${crC(x)}%</span></button>`:'<div class="crslot">+</div>'}).join('')}</div>
+  <div class="crc"><div class="crr" style="--p:${ch}"><b>${ch}%</b></div><div style="flex:1;min-width:0"><b>Шанс успеха</b><div class="mute" style="font-size:13px">${n<2?'Выберите минимум 2 подарка':'Максимум 95%'}</div><div class="cro">${crSame(ins)?'<span>+10% одна коллекция</span>':''}${ins.map(x=>`<span>${esc(gname(x.g))}</span>`).filter((v,i,a)=>a.indexOf(v)===i).join('')}</div></div></div>
+  ${my.length?`<div class="ecpick">${my.map(i=>card(i,{tag:'button',name:1,sel:CR.sel.has(i.uid),ck:CR.sel.has(i.uid),attrs:`data-a="crsel" data-uid="${esc(i.uid)}"`})).join('')}</div>`:'<div class="eempty">У вас пока нет коллекционных подарков.<br>Их можно купить на маркете.</div>'}
+  <button class="btn more" data-a="crgo" ${n<2?'disabled':''}>Скрафтить · шанс ${ch}%</button>`}
 
 /* ---------- действия ---------- */
 Object.assign(A,{
@@ -2487,8 +2573,8 @@ Object.assign(A,{
   mkset(d){MK[d.k]=d.v;closeSheet();mkLoad()},
   async giftbuy(d){
     if(!SH.to)return;const g=(E.cat||[]).find(x=>x.id===d.id);if(!g)return;
-    sheet(`<div style="text-align:center"><div class="ec plain big" style="margin-bottom:10px"><div class="ea" style="top:12%">${art(g.id)}</div></div><h3 style="margin:4px 0">${esc(g.n)}</h3>
-      <div class="mute">Модель, фон и узор выпадают случайно — у каждого подарка свой номер.</div>
+    sheet(`<div style="text-align:center">${regCard({g:g.id},{big:1,name:0})}<h3 style="margin:4px 0">${esc(g.n)}</h3>
+      <div class="mute">Обычный подарок: получатель сможет оставить его или подарить дальше.</div>
       <input class="ecoin" id="gtxt" maxlength="120" placeholder="Подпись (необязательно)" autocomplete="off">
       <button class="btn" style="width:100%" data-a="giftgo" data-id="${esc(g.id)}">Отправить ${esc(SH.to.name)} за ${STAR} ${n0(g.p)}</button></div>`)},
   async giftgo(d){
@@ -2508,7 +2594,7 @@ Object.assign(A,{
   /* карточка подарка */
   async ibuy(){const it=CUR;if(!it||!it.list)return;
     try{await api('/eco/buy',{item:it.uid});closeSheet();toast('Куплено! Подарок в вашем профиле');try{nyBurst(innerWidth/2,innerHeight*.45)}catch(e){}await refresh();if(OV.length&&MK.slug)mkLoad()}catch(e){bad(e);if(e.error==='no_stars'||e.error==='no_ton'){closeSheet();A.wallet()}}},
-  isell(){const it=CUR;sheet(`<h3>Продать на маркете</h3><div class="mute">Комиссия ${Math.round(E.me.cfg.fee*100)}%.</div>
+  isell(){const it=CUR;sheet(`<h3>Продать на маркете</h3><div class="mute">Комиссия ${Math.round(E.me.cfg.fee*100)}%. Минимальная цена: ${n0(E.me.cfg.minStars)} ★ или ${E.me.cfg.minGram} грамм.</div>
     <div class="btns" style="margin:10px 0"><button class="btn" id="sc1" style="flex:1" data-a="scur" data-c="stars">★ Звёзды</button><button class="btn ghost" id="sc2" style="flex:1" data-a="scur" data-c="ton">💎 Грамм</button></div>
     <input class="ecoin" id="sprice" inputmode="decimal" placeholder="Цена" autocomplete="off"><button class="btn" style="width:100%" data-a="sgo">Выставить</button>`);window.__sc='stars'},
   scur(d){window.__sc=d.c;Q('#sc1').className='btn'+(d.c==='stars'?'':' ghost');Q('#sc2').className='btn'+(d.c==='ton'?'':' ghost')},
@@ -2521,14 +2607,24 @@ Object.assign(A,{
     sheet(`<h3>Кому отправить?</h3><div class="eclist">${cs.length?cs.map(c=>`<button class="it" data-a="isendto" data-id="${esc(c.id)}">${av(c,40)}<b>${esc(c.name)}</b></button>`).join(''):'<div class="eempty">Нет чатов с реальными пользователями</div>'}</div>`)},
   async isendto(d){const c=chat(d.id);if(!c||!c.rid)return;try{await api('/eco/send',{item:CUR.uid,to:c.rid});closeSheet();toast('Вы передали подарок новому владельцу');await refresh()}catch(e){bad(e)}},
   /* крафт */
-  crsel(d){if(CR.sel.has(d.uid))CR.sel.delete(d.uid);else if(CR.sel.size<5)CR.sel.add(d.uid);ovRender()},
+  crsel(d){if(CR.sel.has(d.uid))CR.sel.delete(d.uid);else if(CR.sel.size<4)CR.sel.add(d.uid);else toast('Максимум 4 подарка');ovRender()},
   async crgo(){
-    if(CR.sel.size<2)return;CR.busy=1;ovRender();
-    try{const [r]=await Promise.all([api('/eco/craft',{items:[...CR.sel]}),new Promise(r=>setTimeout(r,1500))]);
-      CR={sel:new Set(),busy:0};await refresh();ovRender();
-      if(r.win){try{nyBurst(innerWidth/2,innerHeight*.4)}catch(e){}sheet(`<div style="text-align:center"><h3>🎉 Крафт удался!</h3>${card(r.item,{big:1})}<h3 style="margin:10px 0 0">${esc(gname(r.item.g))} #${n0(r.item.num)}</h3>${rows(r.item)}</div>`)}
-      else sheet(`<div style="text-align:center"><h3>Не повезло 😢</h3><div class="mute">Шанс был ${Math.round(r.chance*100)}%. Один подарок сгорел, остальные вернулись.</div><button class="btn" style="width:100%;margin-top:14px" data-a="closebg2">Ок</button></div>`)
-    }catch(e){CR.busy=0;ovRender();bad(e)}},
+    const my=(E.me?E.me.items:[]).filter(i=>!i.list&&!i.reg),ins=[...CR.sel].map(id=>my.find(x=>x.uid===id)).filter(Boolean),n=ins.length;if(n<2)return;
+    const ch=crChance(ins),ov=document.createElement('div');ov.id='crov';ov.className='crov';
+    const FT=['translateZ(66px)','rotateY(180deg) translateZ(66px)','rotateY(90deg) translateZ(66px)','rotateY(-90deg) translateZ(66px)','rotateX(90deg) translateZ(66px)','rotateX(-90deg) translateZ(66px)'];
+    ov.innerHTML=`<div class="crbox"><div class="cst" id="cst"><i class="cring"></i><i class="cring b"></i><div class="cube idle spin" id="cube">${FT.map((t,i)=>`<div style="transform:${t}">${card(ins[i%n],{mini:1})}</div>`).join('')}</div><i class="cfl" id="cfl"></i></div><h3 id="cnm" style="margin-top:14px">Крафтим…</h3><div class="mute" id="csb">${n} подарка в кубе · шанс ${ch}%</div><div id="crres"></div><button class="btn" id="cdone" data-a="crdone" style="width:100%;margin-top:14px" disabled>Готово</button></div>`;
+    document.body.appendChild(ov);
+    try{
+      const [r]=await Promise.all([api('/eco/craft',{items:ins.map(x=>x.uid)}),new Promise(z=>setTimeout(z,2800))]);
+      const cube=Q('#cube'),fl=Q('#cfl');if(fl)fl.classList.add('on');
+      setTimeout(()=>{if(!Q('#crov'))return;
+        if(r.win){cube.remove();Q('#cnm').textContent='Крафт удался! 🎉';Q('#csb').textContent=gname(r.item.g)+' #'+n0(r.item.num);Q('#crres').innerHTML=`<div style="margin-top:8px">${card(r.item,{big:1})}</div>`;try{nyBurst(innerWidth/2,innerHeight*.4)}catch(x){}}
+        else{cube.classList.remove('spin','idle');cube.classList.add('boom');Q('#cnm').textContent='Подарки сгорели 🔥';Q('#csb').textContent='Шанс был '+Math.round(r.chance)+'%. Повезёт в следующий раз.'}
+        Q('#cdone').disabled=false},650);
+      CR.sel=new Set();refresh();
+    }catch(x){ov.remove();bad(x)}
+  },
+  crdone(){const o=Q('#crov');if(o)o.remove();CR.sel=new Set();ovRender()},
   closebg2(){closeSheet()},
   /* кошелёк */
   wdep(d0){const d=E.me.deposit,k=(d0&&d0.k)||'bot',r=E.me.cfg,bl='https://t.me/'+CFG.bot;
@@ -2551,8 +2647,9 @@ Object.assign(A,{
     try{await api('/eco/premium',{pay:st?'stars':'ton'});try{nyBurst(innerWidth/2,innerHeight*.4)}catch(e){}toast('Premium активирован ✨');await refresh();render()}catch(e){bad(e)}},
   async wemo(d){try{await api('/eco/emoji',{emoji:d.e});toast(d.e?'Эмодзи-статус установлен':'Эмодзи-статус убран');await refresh();render()}catch(e){bad(e)}},
   async wadm(){
+    try{await catalog()}catch(x){}
     let w=[],ad={root:[],list:[],me:false};try{w=(await api('/admin/withdraws')).list;ad=await api('/admin/admins')}catch(x){bad(x);return}
-    sheet(`<h3>Админ · выдача</h3><input class="ecoin" id="ga" placeholder="@username" autocomplete="off"><input class="ecoin" id="gs" inputmode="numeric" placeholder="Звёзды ★ (можно с минусом)" autocomplete="off"><input class="ecoin" id="gt" inputmode="decimal" placeholder="Грамм (можно с минусом)" autocomplete="off"><input class="ecoin" id="gg" placeholder="id подарка (необязательно, напр. m_29)" autocomplete="off">
+    sheet(`<h3>Админ · выдача</h3><input class="ecoin" id="ga" placeholder="@username" autocomplete="off"><input class="ecoin" id="gs" inputmode="numeric" placeholder="Звёзды ★ (можно с минусом)" autocomplete="off"><input class="ecoin" id="gt" inputmode="decimal" placeholder="Грамм (можно с минусом)" autocomplete="off"><div class="mute" style="font-size:13px">Подарок (NFT или обычный):</div><select class="ecoin" id="gg"><option value="">— без подарка —</option>${(E.cat||[]).map(g=>`<option value="${esc(g.id)}">${g.reg?'🎁 ':'💠 '}${esc(g.n)}</option>`).join('')}</select><input class="ecoin" id="gcnt" inputmode="numeric" placeholder="Сколько штук (1–20)" value="1" autocomplete="off">
     <button class="btn" style="width:100%" data-a="wadmgo">Выдать</button>
     <h3 style="margin-top:18px">Админы</h3><div class="mute" style="font-size:13px">Главные: ${ad.root.length?ad.root.map(esc).join(', '):'—'}</div>
     ${ad.list.map(n=>`<div class="ecocopy"><span style="flex:1">@${esc(n)}</span>${ad.me?`<button class="btn ghost" style="padding:6px 12px" data-a="wadmdel" data-u="${esc(n)}">Убрать</button>`:''}</div>`).join('')||'<div class="mute" style="margin:6px 0">Дополнительных админов нет</div>'}
@@ -2561,7 +2658,7 @@ Object.assign(A,{
     <button class="btn ghost" style="width:100%;margin-top:14px" data-a="wexport">Скачать базу (db.json)</button>`)},
   async wadmadd(){try{await api('/admin/admins',{user:Q('#gnew').value,on:true});toast('Админ добавлен');A.wadm()}catch(x){bad(x)}},
   async wadmdel(d){try{await api('/admin/admins',{user:d.u,on:false});toast('Админ убран');A.wadm()}catch(x){bad(x)}},
-  async wadmgo(){try{await api('/admin/grant',{user:Q('#ga').value,stars:Q('#gs').value,ton:(Q('#gt').value||'').replace(',','.'),gift:Q('#gg').value.trim()});toast('Начислено')}catch(e){bad(e)}},
+  async wadmgo(){try{await api('/admin/grant',{user:Q('#ga').value,stars:Q('#gs').value,ton:(Q('#gt').value||'').replace(',','.'),gift:Q('#gg').value.trim(),count:Q('#gcnt')?Q('#gcnt').value:1});toast('Выдано');refresh()}catch(e){bad(e)}},
   async wadmdone(d){try{await api('/admin/withdraw-done',{id:d.id});toast('Отмечено');A.wadm()}catch(e){bad(e)}},
   async wexport(){try{const r=await fetch(ON.base+'/api/admin/export',{headers:{Authorization:'Bearer '+ON.tok}});const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='db.json';a.click()}catch(e){toast('Не удалось скачать')}},
   async wdaily(){try{await api('/eco/daily',{});toast('+15 ★');await refresh();render()}catch(e){bad(e)}}
@@ -2717,7 +2814,7 @@ const mcard=()=>`<div class="card" id="mcard"><h2 style="margin:0 0 4px">🎵 М
   <label class="btn" style="display:block;text-align:center;margin-top:10px;cursor:pointer">➕ Добавить мелодию<input type="file" id="mfile" accept="audio/*,.mp3,.m4a,.ogg,.wav,.aac" hidden></label></div>`;
 
 /* ================= ГОЛОСОВЫЕ: настоящая запись и воспроизведение ================= */
-Object.assign(ERR,{need_premium:'Нужен Premium',story_limit:'Не больше 12 историй одновременно',pin_limit:'В профиле можно закрепить до 9 подарков',empty:'Пустая история'});
+Object.assign(ERR,{need_premium:'Нужен Premium',story_limit:'Не больше 12 историй одновременно',pin_limit:'В витрине можно закрепить до 6 подарков',sold_out:'Тираж этого подарка закончился',empty:'Пустая история'});
 const vurl=id=>ON.base+'/api/voice/file?id='+id+'&token='+encodeURIComponent(ON.tok);
 const VA=new Audio();VA.preload='none';
 const _vplay=vplay,_vpStop=vpStop;
@@ -2811,18 +2908,25 @@ let UG={items:[],pins:[],ok:false};
 async function ugLoad(){if(!ON.tok||!ON.me)return;try{const r=await api('/eco/user-gifts');UG={items:r.items,pins:r.pins,ok:true};if(tab==='profile'&&!Q('#back.open'))render()}catch(x){}}
 const EMO2=['😎','🔥','⭐','👑','💎','🎄','❄️','🦄','🐍','🎁','🚀','💜','🌈','🍀','👻','🤖','😈','🥶','🎅','🧸','☃️','🦌','🔔','🕯️','🍪','🥂','🎆','🎇','🧦','⛄','💫','✨','🌟','💥','🎵','🎧','🎮','📸','🏆','🍕'];
 Object.assign(A,{
+  iupg(){const it=CUR;if(!it)return;const c=(E.me&&E.me.cfg.upgradeStars)||5000;
+    sheet(`<div style="text-align:center">${regCard(it,{big:1,name:0})}<h3 style="margin:12px 0 4px">Улучшить до NFT?</h3><div class="mute">Подарок станет уникальным: случайные <b>модель</b>, <b>фон</b>, <b>узор</b> и номер в коллекции. Стоимость — <b>${n0(c)} ★</b>.</div><button class="btn" style="width:100%;margin-top:14px" data-a="iupgdo">✨ Улучшить за ${n0(c)} ★</button></div>`)},
+  async iupgdo(){const it=CUR;if(!it)return;try{const r=await api('/eco/upgrade',{item:it.uid});try{nyBurst(innerWidth/2,innerHeight*.4)}catch(x){}await refresh();await ugLoad();
+    sheet(`<div style="text-align:center"><h3>🎉 Ваш новый NFT!</h3>${card(r.item,{big:1})}<h3 style="margin:10px 0 0">${esc(gname(r.item.g))} #${n0(r.item.num)}</h3>${rows(r.item)}</div>`)}catch(x){bad(x);if(x.error==='no_stars'){closeSheet();A.wdep()}}},
+  isellreg(){const it=CUR;if(!it)return;const st=Math.floor((it.p||0)*((E.me&&E.me.cfg.sellReg)||.8));
+    sheet(`<div style="text-align:center"><h3>Продать подарок?</h3><div class="mute">Вы получите <b>${n0(st)} ★</b>, подарок исчезнет.</div><button class="btn" style="width:100%;margin-top:14px" data-a="isellregdo">Продать за ${n0(st)} ★</button></div>`)},
+  async isellregdo(){const it=CUR;if(!it)return;try{const r=await api('/eco/sell-reg',{item:it.uid});closeSheet();toast('Продано: +'+n0(r.stars)+' ★');await refresh();await ugLoad()}catch(x){bad(x)}},
   async ipin(){const on=UG.pins.includes(CUR.uid);try{await api('/eco/pin',{item:CUR.uid,on:!on});closeSheet();toast(on?'Убрано из профиля':'Подарок закреплён в профиле');await ugLoad()}catch(x){bad(x)}},
   async wemoc(){const v=(Q('#emoc')||{}).value||'';try{await api('/eco/emoji',{emoji:v});toast('Эмодзи-статус обновлён');await refresh();render()}catch(x){bad(x)}}
 });
 const profileCards=()=>{
   const m=E.me;if(!m)return'';const prem=m.prem>Date.now();
-  const pin=UG.items.length?`<div class="ecg">${UG.items.map((i,k)=>card(i,{tag:'button',name:1,delay:k*30,attrs:`data-a="mkmine" data-uid="${esc(i.uid)}"`})).join('')}</div>`:'<div class="mute" style="font-size:13px">Откройте свой подарок → «В профиль», и его увидят все.</div>';
-  return`<div class="card" id="pgcard" style="margin-top:12px"><h2 style="margin:0 0 8px">🎁 Подарки в профиле</h2>${pin}</div>
+  const pin=UG.items.length?`<div class="ecg">${UG.items.map((i,k)=>card(i,{tag:'button',name:1,delay:k*30,attrs:`data-a="mkmine" data-uid="${esc(i.uid)}"`})).join('')}</div>`:'<div class="mute" style="font-size:13px">Закрепите до 6 лучших NFT — они будут первыми в вашем профиле.</div>';
+  return`<div class="card" id="pgcard" style="margin-top:12px"><div class="stars" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><h2 class="vh" style="margin:0">Витрина · ${UG.items.length}/6</h2><button class="btn ghost" style="padding:8px 14px" data-a="showpick">${UG.items.length?'Изменить':'Закрепить'}</button></div>${pin}</div>
   <div class="card" id="emocard" style="margin-top:12px"><h2 style="margin:0 0 4px">✨ Эмодзи-статус ${prem&&m.emo?m.emo:''}</h2>
   ${prem?`<div class="emgrid">${EMO2.map(e=>`<button class="${m.emo===e?'on':''}" data-a="wemo" data-e="${e}">${e}</button>`).join('')}<button data-a="wemo" data-e="">✕</button></div><div class="inl" style="margin-top:8px"><input class="ecoin" id="emoc" placeholder="Свой эмодзи" maxlength="4" style="margin:0"><button class="btn" data-a="wemoc">Поставить</button></div>`
   :`<div class="mute" style="font-size:13px;margin:4px 0 10px">Эмодзи рядом с именем, как в Telegram, доступен с Premium.</div><button class="btn" style="width:100%" data-a="wallet">Получить Premium</button>`}</div>`;
 };
-A.mkmine=function(d){const it=UG.items.find(x=>x.uid===d.uid);if(it)itemSheet(it,true)};
+A.mkmine=function(d){const it=(E.me&&E.me.items.find(x=>x.uid===d.uid))||UG.items.find(x=>x.uid===d.uid);if(it)itemSheet(it,true)};
 
 /* ================= ИСТОРИИ (публикация — только с Premium) ================= */
 let ST={list:[],draft:null};
@@ -2884,6 +2988,49 @@ A.stprev=function(){const v=Q('#stv');if(!v)return;const s=v.__s;s.i=Math.max(0,
 onAccountHTML=function(){const on=!!ON.tok;return`<div class="card"><div class="accst ${on?(ON.ok?'ok':'wait'):'off'}"><i></i>${on?(ON.ok?'Подключено':'Подключаемся…'):'Не выполнен вход'}</div>${on&&ON.me?`<div class="kv"><b>@${esc(ON.me.user)}</b><small>Ваше имя пользователя: по нему вас находят</small></div>`:''}</div>
   <div class="card">${on?'<button class="btn ghost" data-a="resync" style="width:100%">Синхронизировать сейчас</button><button class="btn bd" data-a="onlogout" style="width:100%;margin-top:10px">Выйти из аккаунта</button>':'<button class="btn" data-a="onlogin" style="width:100%">Войти или зарегистрироваться</button>'}</div>`};
 
+/* ================= КАРТЫ КОШЕЛЬКА, ВИТРИНА, ПРОФИЛЬ КАК В TELEGRAM ================= */
+const RUB_STAR=0.0133;let CS='ton';
+function walletCard(k){
+  const m=E.me,ton=k==='ton',d=(m.cards&&m.cards[k])||(ton?'ocean':'gold'),amt=ton?tonS(m.ton):n0(m.stars),rub=ton?m.ton*m.cfg.starsPerTon*RUB_STAR:m.stars*RUB_STAR;
+  return`<div class="wcd d-${d}"><i class="wcd-sp"></i><div class="wcd-t">TAGGRAM</div><div class="wcd-ic">${ton?TONI:'★'}</div><div class="wcd-a">${ton?TONI:''}<span>${amt}</span><i>${ton?'GRAM':'STARS'}</i></div><div class="wcd-r">≈ ${rub.toFixed(2).replace('.',',')} ₽</div><div class="wcd-n">${esc((ON.me&&ON.me.name)||'Taggram')}</div></div>`}
+function cardSheet(k){
+  const m=E.me;if(!m)return;const ton=k==='ton';CS=k;
+  const hist=m.tx.filter(x=>ton?x.ton:x.s).slice(0,10);
+  sheet(`<h3 style="text-align:center;margin:0">Карта Taggram</h3><div class="mute" style="text-align:center;margin-bottom:10px">${esc((ON.me&&ON.me.name)||'')}</div>
+  <div class="ctabs"><button class="${ton?'on':''}" data-a="gcard" data-k="ton">GRAM</button><button class="${ton?'':'on'}" data-a="gcard" data-k="stars">STARS</button></div>
+  ${ton?'<div class="tnote">Баланс виден только вам.</div>':''}${walletCard(k)}<button class="cdz" data-a="cdz">Оформление карты</button>
+  <div class="btns" style="margin-top:12px"><button class="tgo" style="flex:1;margin:0" data-a="wdep">Пополнить</button><button class="tgo alt" style="flex:1;margin:0" data-a="csend" data-k="${k}">Отправить</button></div>
+  ${ton?`<label style="display:block;margin-top:14px"><span class="mute">Обмен · 1 грамм = ${n0(m.cfg.starsPerTon)} ★</span><input class="ecoin" id="xa" type="number" min="0.01" step="0.01" value="1" inputmode="decimal"></label><div class="btns"><button class="btn" style="flex:1" data-a="gbuy">Купить за звёзды</button><button class="btn ghost" style="flex:1" data-a="gsell">Обменять на звёзды</button></div>`:''}
+  <h2 style="margin:16px 0 4px">История</h2>${hist.length?hist.map(x=>`<div class="tx"><span>${esc(x.t)}<br><small class="mute">${new Date(x.ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></span><b class="${(ton?x.ton:x.s)>0?'p':'m'}">${ton?((x.ton>0?'+':'')+tonS(x.ton)+' ◈'):((x.s>0?'+':'')+n0(x.s)+' ★')}</b></div>`).join(''):'<div class="empty" style="padding:12px">Пока нет операций</div>'}`);
+}
+const DESIGNS=[['ceramic','Керамика'],['graphite','Графит'],['metal','Шлифованный металл'],['ocean','Океан (как TON)'],['gold','Золото']];
+Object.assign(A,{
+  gcard(d){cardSheet(d.k==='stars'?'stars':'ton')},
+  wconv(){cardSheet('ton')},
+  cdz(){sheet(`<h3>Оформление карты</h3><div class="eclist">${DESIGNS.map(([k,n])=>`<button class="it" data-a="cdsel" data-d="${k}"><span class="cdsw d-${k}"></span><b style="flex:1">${n}</b></button>`).join('')}</div>`)},
+  async cdsel(d){try{await api('/eco/card',{cur:CS,design:d.d});await refresh();cardSheet(CS)}catch(x){bad(x)}},
+  csend(d){const k=d.k==='ton'?'ton':'stars';CS=k;sheet(`<h3>Отправить ${k==='ton'?'грамм':'звёзды'}</h3><div class="mute">Доступно: ${k==='ton'?tonS(E.me.ton)+' грамм':n0(E.me.stars)+' ★'}</div><input class="ecoin" id="to" placeholder="@username получателя" autocapitalize="off" autocomplete="off"><input class="ecoin" id="am" inputmode="decimal" placeholder="Сумма" autocomplete="off"><button class="btn" style="width:100%" data-a="csgo" data-k="${k}">Отправить</button>`)},
+  async csgo(d){try{await api('/eco/transfer',{to:Q('#to').value,cur:d.k,amount:(Q('#am').value||'').replace(',','.')});toast('Отправлено ✅');await refresh();cardSheet(d.k)}catch(x){bad(x)}},
+  async gbuy(){try{const r=await api('/eco/buygram',{gram:(Q('#xa').value||'').replace(',','.')});toast('Куплено за '+n0(r.cost)+' ★');await refresh();cardSheet('ton')}catch(x){bad(x)}},
+  async gsell(){try{await api('/eco/convert',{ton:(Q('#xa').value||'').replace(',','.')});toast('Обменяно на звёзды');await refresh();cardSheet('ton')}catch(x){bad(x)}},
+  showpick(){const my=(E.me?E.me.items:[]).filter(i=>!i.reg&&!i.list);sheet(`<h3>Витрина</h3><div class="mute">Выбрано ${UG.pins.length} из 6. Нажмите, чтобы закрепить или открепить.</div>${my.length?`<div class="ecg" style="margin-top:12px">${my.map(i=>card(i,{tag:'button',name:1,sel:UG.pins.includes(i.uid),ck:UG.pins.includes(i.uid),attrs:`data-a="showtog" data-uid="${esc(i.uid)}"`})).join('')}</div>`:'<div class="empty">Пока нет коллекционных подарков</div>'}<button class="btn" style="width:100%;margin-top:14px" data-a="closebg2">Готово</button>`)},
+  async showtog(d){try{await api('/eco/pin',{item:d.uid,on:!UG.pins.includes(d.uid)});await ugLoad();A.showpick()}catch(x){bad(x)}}
+});
+function profileDecor(sc){
+  const hero=sc.querySelector('.hero');if(!hero||hero.querySelector('.hbals'))return;const m=E.me,top=UG.items[0];
+  hero.classList.add('orbit');
+  const ht=hero.querySelector('.hero-top');if(ht&&top)ht.insertAdjacentHTML('beforeend',`<div class="orb1">${bubble(top.g,{size:78,fx:fxOf(top.md)})}</div>`);
+  const nm=hero.querySelector('.name');
+  if(nm&&top){const tag=nm.querySelector('.tag'),h=`<span class="nst">${bubble(top.g,{size:36,fx:fxOf(top.md)})}</span>`;if(tag)tag.insertAdjacentHTML('beforebegin',h);else nm.insertAdjacentHTML('beforeend',h)}
+  if(nm&&m.pbg)nm.insertAdjacentHTML('afterend',`<div class="hstat">${esc(gname(m.pbg.g))} #${n0(m.pbg.num)} · ${esc(m.pbg.bd.n)}</div>`);
+  hero.insertAdjacentHTML('beforeend',`<div class="hbals"><button class="hbal" data-a="gcard" data-k="ton">${TONI} ${tonS(m.ton)} ›</button><button class="hbal" data-a="gcard" data-k="stars"><i class="st">★</i> ${n0(m.stars)} ›</button></div>`);
+  [...sc.querySelectorAll('.card')].forEach(c=>{
+    if(c.querySelector('[data-a="topup"]'))c.remove();
+    else{const h=c.querySelector('h2');if(h&&/^Подарки/.test(h.textContent)){const its=(m.items||[]);c.outerHTML=`<div class="card" id="mgcard"><div class="stars" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Мои подарки · ${its.length}</h2><span class="inl"><button class="btn ghost" data-a="market" style="padding:8px 12px">Маркет</button><button class="btn ghost" data-a="craft" style="padding:8px 12px">Крафт</button></span></div>${its.length?`<div class="ecg">${its.map((i,k)=>card(i,{tag:'button',name:1,delay:Math.min(k,12)*25,attrs:`data-a="mkmine" data-uid="${esc(i.uid)}"`})).join('')}</div>`:'<div class="empty" style="padding:12px">Пока пусто. Друзья могут прислать подарок.</div>'}</div>`}}
+  });
+}
+/* подарок пришёл — салют и звук */
+const _onMsg=onMsg;onMsg=function(m){const r=_onMsg.apply(this,arguments);try{if(m&&m.gn&&m.gn.uid&&ON.me&&m.from!==ON.me.id){nyBurst(innerWidth/2,innerHeight*.35);beep(true)}}catch(x){}return r};
 /* ---------- нижнее меню: подъём над панелью браузера + установка как приложение ---------- */
 (()=>{
   const m=document.createElement('meta');m.name='theme-color';m.content='#0a1128';document.head.appendChild(m);
@@ -2901,7 +3048,7 @@ Object.assign(A,{
 });
 const _render2=render;
 render=function(){_render2.apply(this,arguments);
-  if(tab==='profile'){const sc=Q('#screen');if(sc&&!sc.querySelector('#pgcard')&&ON.tok&&E.me){if(!UG.ok)ugLoad();const hr=sc.querySelector('.hero');if(hr)hr.insertAdjacentHTML('afterend',profileCards())}
+  if(tab==='profile'){const sc=Q('#screen');if(sc&&!sc.querySelector('#pgcard')&&ON.tok&&E.me){if(!UG.ok)ugLoad();const hr=sc.querySelector('.hero');if(hr)hr.insertAdjacentHTML('afterend',profileCards());profileDecor(sc)}
     if(sc&&!sc.querySelector('#mcard')&&ON.tok){if(!MU.loaded)musLoad();sc.insertAdjacentHTML('beforeend',mcard()+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="mlib">🎧 Вся музыка Taggram</button>');
     const bar=sc.querySelector('.music'),ft=MU.tracks.find(t=>t.id===MU.feat);if(bar&&ft){const sp=bar.querySelector('span');if(sp)sp.textContent=ft.title;bar.classList.toggle('paused',AU.paused)}}return}
   if(tab!=='settings')return;const sc=Q('#screen');if(!sc||sc.querySelector('#navcard'))return;

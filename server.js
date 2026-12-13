@@ -305,7 +305,8 @@ const TONCENTER_KEY = process.env.TONCENTER_KEY || '';
 let CATALOG = [];
 try { CATALOG = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalog.json'), 'utf8')); } catch (e) { console.error('catalog.json не найден — подарков не будет', e.message); }
 const PRICE_MULT = +process.env.GIFT_PRICE_MULT || 1;
-CATALOG.forEach(g => { g.p = Math.round(g.p * PRICE_MULT); });
+const TG_STAR = +process.env.STARS_PER_TG || 100, MIN_LIST_STARS = +process.env.MIN_LIST_STARS || 5000, MIN_LIST_GRAM = +process.env.MIN_LIST_GRAM || 2, UPGRADE_STARS = +process.env.UPGRADE_STARS || 5000, SELL_REG = Math.min(1, +process.env.SELL_REG || 0.8);
+CATALOG.forEach(g => { g.p = g.reg ? g.tg * TG_STAR : Math.round(g.p * PRICE_MULT); }); // обычные подарки стоят как в Telegram (×100), коллекционные в магазине не продаются
 const CAT = new Map(CATALOG.map(g => [g.id, g]));
 for (const k of ['items', 'counters', 'tonSeen']) if (!db[k]) db[k] = {};
 if (!db.withdraws) db.withdraws = [];
@@ -334,13 +335,23 @@ function mint(slug, owner, luck, from) {
   const it = { id: rid(7), slug, num, sn, model: m[0], bg: b[0], bc: [shiftHex(b[1], dh, ds, dl), shiftHex(b[2], dh, ds, dl)], pat: p[0], owner, from: from || '', ts: now(), list: null };
   db.items[it.id] = it; return it;
 }
+function mintReg(slug, owner, from) {
+  const sn = db.counters.__all = (db.counters.__all || 0) + 1;
+  const it = { id: rid(7), slug, num: 0, sn, reg: 1, owner, from: from || '', ts: now(), list: null };
+  db.items[it.id] = it; return it;
+}
 const MOD = new Map(MODELS.map(x => [x[0], x])), BG = new Map(BGS.map(x => [x[0], x])), PT = new Map(PATS.map(x => [x[0], x]));
 function snap(it) {
+  if (it.reg) return { uid: it.id, g: it.slug, reg: 1, sn: it.sn || 0 };
   const m = MOD.get(it.model) || MODELS[0], b = BG.get(it.bg) || BGS[0], p = PT.get(it.pat) || PATS[0];
   return { uid: it.id, g: it.slug, num: it.num, sn: it.sn || 0, md: { n: m[0], hr: m[1], fx: m[2], r: pct(MODELS, m) }, bd: { n: b[0], c1: it.bc ? it.bc[0] : b[1], c2: it.bc ? it.bc[1] : b[2], r: pct(BGS, b) }, sy: { n: p[0], e: p[1], r: pct(PATS, p) } };
 }
-const itemOut = it => Object.assign(snap(it), { ts: it.ts, from: it.from || '', list: it.list || null, owner: it.owner });
+const itemOut = it => Object.assign(snap(it), { ts: it.ts, from: it.from || '', list: it.list || null, owner: it.owner }, it.reg && CAT.get(it.slug) ? { p: CAT.get(it.slug).p } : {});
 const rt = x => Math.round(x * 1000) / 1000;
+function craftChance(its) { // как в клиенте: за каждый подарок 10–30% (чем реже, тем больше), +10% если одна коллекция, максимум 95%
+  const per = i => { const s = snap(i), r = [s.md.r, s.bd.r, s.sy.r], avg = r.reduce((a, x) => a + x, 0) / 3; return Math.round(Math.max(10, Math.min(30, 30 - avg * 5))); };
+  return Math.min(95, its.reduce((a, i) => a + per(i), 0) + (its.length > 1 && its.every(i => i.slug === its[0].slug) ? 10 : 0));
+}
 function ensureEco(u) {
   if (u.stars === undefined) u.stars = START_STARS;
   if (u.ton === undefined) u.ton = 0;
@@ -359,7 +370,7 @@ function ecoMe(u) {
     admin: isAdmin(u), stars: u.stars, ton: rt(u.ton), prem: isPrem(u) ? u.premUntil : 0, emo: u.emo || '', pbg: u.pbg || null,
     items: myItems(u.id).sort((a, b) => b.ts - a.ts).map(itemOut), tx: u.tx.slice(0, 40),
     dailyAt: u.dailyAt || 0, deposit: { address: TON_ADDRESS, comment: u.depCode, usdtMaster: USDT_MASTER, starsPerUsdt: STARS_PER_USDT },
-    cfg: { gramPerTon: GRAM_PER_TON, starsPerTon: STARS_PER_TON, premiumTon: PREMIUM_TON, premiumStars: Math.round(PREMIUM_TON * STARS_PER_TON), fee: FEE, starsPerUsdt: STARS_PER_USDT },
+    cards: u.cards || {}, cfg: { upgradeStars: UPGRADE_STARS, sellReg: SELL_REG, minStars: MIN_LIST_STARS, minGram: MIN_LIST_GRAM, gramPerTon: GRAM_PER_TON, starsPerTon: STARS_PER_TON, premiumTon: PREMIUM_TON, premiumStars: Math.round(PREMIUM_TON * STARS_PER_TON), fee: FEE, starsPerUsdt: STARS_PER_USDT },
     models: MODELS.map(x => [x[0], x[1], pct(MODELS, x), x[2]]), bgs: BGS.map(x => [x[0], x[1], x[2], pct(BGS, x)]), pats: PATS.map(x => [x[0], x[1], pct(PATS, x)])
   };
 }
@@ -398,24 +409,42 @@ Object.assign(routes, {
     if (!limit('g:' + u.id, 20, 10e3)) return fail(res, 429, 'too_many');
     ensureEco(u); const to = db.users[b.to], g = CAT.get(b.gift);
     if (!to || to.id === u.id) return ecoErr(res, 'no_user', 404); if (!g) return ecoErr(res, 'no_gift', 404);
+    if (!g.reg) return ecoErr(res, 'collectible_only');
     if (u.stars < g.p) return ecoErr(res, 'no_stars', 402);
     u.stars -= g.p; ensureEco(to);
-    const it = mint(g.id, to.id, 1, u.name); tx(u, 'Подарок: ' + g.n + ' #' + it.num + ' → @' + to.user, -g.p); tx(to, 'Получен подарок ' + g.n + ' #' + it.num, 0);
+    const it = mintReg(g.id, to.id, u.name); tx(u, 'Подарок: ' + g.n + ' → @' + to.user, -g.p); tx(to, 'Получен подарок ' + g.n, 0);
     const pm = giftMessage(u, to, it, b.text); save(); ecoPoke(u.id); ecoPoke(to.id);
     json(res, 200, { ok: 1, msg: pm, stars: u.stars });
+  },
+  'POST /api/eco/upgrade': async (req, res, u, q, b) => { // как в Telegram: обычный подарок -> уникальный NFT (случайные модель, фон, узор, номер)
+    if (!limit('up:' + u.id, 12, 10e3)) return fail(res, 429, 'too_many');
+    ensureEco(u); const it = db.items[b.item]; if (!it || it.owner !== u.id || !it.reg) return ecoErr(res, 'no_item', 404);
+    const g = CAT.get(it.slug); if (!g) return ecoErr(res, 'no_item', 404);
+    if ((db.counters[it.slug] || 0) >= (g.lim || 1e9)) return ecoErr(res, 'sold_out');
+    if (u.stars < UPGRADE_STARS) return ecoErr(res, 'no_stars', 402);
+    u.stars -= UPGRADE_STARS;
+    const m = roll(MODELS, 1), bg = roll(BGS, 1), p = roll(PATS, 1), dh = Math.round(Math.random() * 40 - 20), ds = Math.random() * .12 - .06, dl = Math.random() * .1 - .05;
+    it.num = db.counters[it.slug] = (db.counters[it.slug] || 0) + 1; delete it.reg; it.model = m[0]; it.bg = bg[0]; it.bc = [shiftHex(bg[1], dh, ds, dl), shiftHex(bg[2], dh, ds, dl)]; it.pat = p[0]; it.list = null; it.upgraded = 1;
+    tx(u, 'Улучшение до NFT: ' + g.n + ' #' + it.num, -UPGRADE_STARS, 0); save(); ecoPoke(u.id); json(res, 200, { ok: 1, item: itemOut(it) });
+  },
+  'POST /api/eco/sell-reg': async (req, res, u, q, b) => { // обычный подарок -> звёзды (80% цены)
+    ensureEco(u); const it = db.items[b.item]; if (!it || it.owner !== u.id || !it.reg) return ecoErr(res, 'no_item', 404);
+    const g = CAT.get(it.slug), st = Math.floor((g ? g.p : 0) * SELL_REG);
+    delete db.items[it.id]; u.pins = (u.pins || []).filter(x => x !== it.id); u.stars += st; tx(u, 'Продан подарок: ' + (g ? g.n : ''), st, 0); save(); ecoPoke(u.id); json(res, 200, { ok: 1, stars: st });
   },
   'POST /api/eco/send': async (req, res, u, q, b) => {
     const it = db.items[b.item], to = db.users[b.to];
     if (!it || it.owner !== u.id) return ecoErr(res, 'no_item', 404); if (!to || to.id === u.id) return ecoErr(res, 'no_user', 404);
     if (it.list) return ecoErr(res, 'listed'); const g = CAT.get(it.slug);
     it.owner = to.id; it.from = u.name; if (u.pbg && u.pbg.uid === it.id) u.pbg = null;
-    tx(u, 'Передан подарок ' + g.n + ' #' + it.num + ' → @' + to.user, 0); tx(to, 'Получен подарок ' + g.n + ' #' + it.num, 0);
+    const lb = g.n + (it.num ? ' #' + it.num : ''); tx(u, 'Передан подарок ' + lb + ' → @' + to.user, 0); tx(to, 'Получен подарок ' + lb, 0);
     const pm = giftMessage(u, to, it, b.text); save(); ecoPoke(u.id); ecoPoke(to.id); json(res, 200, { ok: 1, msg: pm });
   },
   'POST /api/eco/list': async (req, res, u, q, b) => {
     const it = db.items[b.item]; if (!it || it.owner !== u.id) return ecoErr(res, 'no_item', 404);
+    if (it.reg) return ecoErr(res, 'reg_no_market');
     const cur = b.cur === 'ton' ? 'ton' : 'stars';
-    const price = cur === 'ton' ? num(b.price, 0.1, 1e6) : num(b.price, 1, 1e8);
+    const price = cur === 'ton' ? num(b.price, MIN_LIST_GRAM, 1e6) : num(b.price, MIN_LIST_STARS, 1e8);
     if (price === null) return ecoErr(res, 'bad_price');
     it.list = { cur, price: cur === 'ton' ? Math.round(price * 100) / 100 : Math.floor(price), ts: now() };
     if (u.pbg && u.pbg.uid === it.id) u.pbg = null;
@@ -439,20 +468,38 @@ Object.assign(routes, {
     if (seller && seller.pbg && seller.pbg.uid === it.id) seller.pbg = null;
     save(); json(res, 200, { ok: 1, item: itemOut(it) });
   },
-  'POST /api/eco/craft': async (req, res, u, q, b) => {
-    const ids = [...new Set(Array.isArray(b.items) ? b.items : [])].slice(0, 5);
+  'POST /api/eco/craft': async (req, res, u, q, b) => { // крафт как в Telegram: 2–4 коллекционных подарка, шанс по редкости, при неудаче всё сгорает
+    const ids = [...new Set(Array.isArray(b.items) ? b.items : [])].slice(0, 4);
     if (ids.length < 2) return ecoErr(res, 'need_items');
-    const its = ids.map(i => db.items[i]); if (its.some(i => !i || i.owner !== u.id || i.list)) return ecoErr(res, 'no_item', 404);
-    const n = its.length, chance = [0, 0, .4, .6, .75, .85][n];
-    if (Math.random() < chance) {
-      const src = its[Math.floor(Math.random() * n)];
-      its.forEach(i => { delete db.items[i.id]; if (u.pbg && u.pbg.uid === i.id) u.pbg = null; });
-      const out = mint(src.slug, u.id, n, 'Крафт'); tx(u, 'Крафт: ' + n + ' → ' + CAT.get(out.slug).n + ' #' + out.num, 0);
+    const its = ids.map(i => db.items[i]); if (its.some(i => !i || i.owner !== u.id || i.list || i.reg)) return ecoErr(res, 'no_item', 404);
+    const chance = craftChance(its), n = its.length;
+    its.forEach(i => { delete db.items[i.id]; if (u.pbg && u.pbg.uid === i.id) u.pbg = null; });
+    u.pins = (u.pins || []).filter(x => db.items[x]);
+    if (Math.random() * 100 < chance) {
+      const src = its[Math.floor(Math.random() * n)], out = mint(src.slug, u.id, n, 'Крафт'), pk = () => its[Math.floor(Math.random() * n)];
+      if (Math.random() < .6) out.model = pk().model; if (Math.random() < .6) { const o = pk(); out.bg = o.bg; out.bc = o.bc ? o.bc.map(x => shiftHex(x, Math.round(Math.random() * 16 - 8), 0, 0)) : out.bc; } if (Math.random() < .6) out.pat = pk().pat;
+      out.crafted = 1; tx(u, 'Крафт ' + n + ' → ' + CAT.get(out.slug).n + ' #' + out.num, 0);
       save(); ecoPoke(u.id); return json(res, 200, { ok: 1, win: 1, chance, item: itemOut(out) });
     }
-    const lost = its[Math.floor(Math.random() * n)]; delete db.items[lost.id]; if (u.pbg && u.pbg.uid === lost.id) u.pbg = null;
-    tx(u, 'Крафт не удался: потерян ' + CAT.get(lost.slug).n + ' #' + lost.num, 0); save(); ecoPoke(u.id);
-    json(res, 200, { ok: 1, win: 0, chance, lost: lost.id });
+    tx(u, 'Крафт не удался: сгорело ' + n + ' подарк.', 0); save(); ecoPoke(u.id);
+    json(res, 200, { ok: 1, win: 0, chance, lost: ids });
+  },
+  'POST /api/eco/transfer': async (req, res, u, q, b) => {
+    if (!limit('tr:' + u.id, 20, 60e3)) return fail(res, 429, 'too_many');
+    ensureEco(u); const id = byName.get(clip(b.to, 40).replace(/^@/, '').toLowerCase()), t = id && db.users[id];
+    if (!t || t.id === u.id) return ecoErr(res, 'no_user', 404); ensureEco(t);
+    if (b.cur === 'ton') { const a = num(b.amount, 0.01, 1e6); if (a === null) return ecoErr(res, 'bad_amount'); if (u.ton < a) return ecoErr(res, 'no_ton', 402); u.ton = rt(u.ton - a); t.ton = rt(t.ton + a); tx(u, 'Перевод @' + t.user, 0, -a); tx(t, 'Перевод от @' + u.user, 0, a); }
+    else { const a = num(b.amount, 1, 1e9); if (a === null) return ecoErr(res, 'bad_amount'); const st = Math.floor(a); if (u.stars < st) return ecoErr(res, 'no_stars', 402); u.stars -= st; t.stars += st; tx(u, 'Перевод @' + t.user, -st, 0); tx(t, 'Перевод от @' + u.user, st, 0); }
+    save(); ecoPoke(u.id); ecoPoke(t.id); json(res, 200, { ok: 1 });
+  },
+  'POST /api/eco/buygram': async (req, res, u, q, b) => {
+    ensureEco(u); const g = num(b.gram, 0.01, 1e5); if (g === null) return ecoErr(res, 'bad_amount');
+    const cost = Math.ceil(g * STARS_PER_TON); if (u.stars < cost) return ecoErr(res, 'no_stars', 402);
+    u.stars -= cost; u.ton = rt(u.ton + g); tx(u, 'Покупка грамм за звёзды', -cost, g); save(); json(res, 200, { ok: 1, cost });
+  },
+  'POST /api/eco/card': async (req, res, u, q, b) => {
+    if (!['stars', 'ton'].includes(b.cur) || !['ceramic', 'graphite', 'metal', 'ocean', 'gold'].includes(b.design)) return ecoErr(res, 'bad_amount');
+    u.cards = Object.assign({}, u.cards, { [b.cur]: b.design }); save(); json(res, 200, { ok: 1 });
   },
   'POST /api/eco/convert': async (req, res, u, q, b) => {
     ensureEco(u); const t = num(b.ton, 0.01, 1e6); if (t === null) return ecoErr(res, 'bad_amount');
@@ -474,7 +521,7 @@ Object.assign(routes, {
   },
   'POST /api/eco/profile-bg': async (req, res, u, q, b) => {
     if (!b.item) u.pbg = null;
-    else { const it = db.items[b.item]; if (!it || it.owner !== u.id) return ecoErr(res, 'no_item', 404); if (it.list) return ecoErr(res, 'listed'); u.pbg = snap(it); }
+    else { const it = db.items[b.item]; if (!it || it.owner !== u.id || it.reg) return ecoErr(res, 'no_item', 404); if (it.list) return ecoErr(res, 'listed'); u.pbg = snap(it); }
     save(); const p = pub(u); for (const c of contacts.get(u.id) || []) emit(c, 'profile', p); json(res, 200, { ok: 1 });
   },
   'POST /api/eco/daily': async (req, res, u) => {
@@ -492,7 +539,7 @@ Object.assign(routes, {
     const id = byName.get(clip(b.user, 40).replace(/^@/, '').toLowerCase()), t = id && db.users[id]; if (!t) return fail(res, 404, 'no_user');
     ensureEco(t); const s = Math.trunc(+b.stars || 0), n = rt(+b.ton || 0);
     t.stars = Math.max(0, t.stars + s); t.ton = Math.max(0, rt(t.ton + n)); tx(t, 'Начисление от администрации', s, n);
-    if (b.gift && CAT.has(b.gift)) { const it = mint(b.gift, t.id, 1, 'Taggram'); tx(t, 'Подарок от администрации: ' + CAT.get(b.gift).n + ' #' + it.num, 0); }
+    if (b.gift && CAT.has(b.gift)) for (let k = 0; k < Math.max(1, Math.min(20, Math.trunc(+b.count) || 1)); k++) { const g = CAT.get(b.gift), it = g.reg ? mintReg(g.id, t.id, 'Taggram') : mint(g.id, t.id, 1, 'Taggram'); tx(t, 'Подарок от администрации: ' + g.n + (it.num ? ' #' + it.num : ''), 0); }
     save(); ecoPoke(t.id); json(res, 200, { ok: 1, stars: t.stars, ton: t.ton });
   },
   'GET /api/admin/withdraws': async (req, res, u) => { if (!isAdmin(u)) return fail(res, 403, 'forbidden'); json(res, 200, { list: db.withdraws.filter(w => !w.done) }); },
@@ -809,9 +856,9 @@ Object.assign(routes, {
     l.sort((a, b) => b.ts - a.ts); json(res, 200, { tracks: l.slice(0, 300) });
   },
   'POST /api/eco/pin': async (req, res, u, q, b) => {
-    const it = db.items[b.item]; if (!it || it.owner !== u.id) return ecoErr(res, 'no_item', 404);
+    const it = db.items[b.item]; if (!it || it.owner !== u.id || it.reg) return ecoErr(res, 'no_item', 404);
     u.pins = (u.pins || []).filter(x => db.items[x] && db.items[x].owner === u.id && x !== it.id);
-    if (b.on !== false) { if (u.pins.length >= 9) return ecoErr(res, 'pin_limit'); u.pins.push(it.id); }
+    if (b.on !== false) { if (u.pins.length >= 6) return ecoErr(res, 'pin_limit'); u.pins.push(it.id); }
     save(); json(res, 200, { ok: 1, pins: u.pins });
   },
   'GET /api/eco/user-gifts': async (req, res, u, q) => {
