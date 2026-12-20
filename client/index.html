@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="oled">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>tahengram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <canvas id="snowCanvas"></canvas>
+      <canvas id="confettiCanvas"></canvas>
+      <audio id="audioEngine" preload="metadata"></audio>
+
+      <!-- ============================================================
+           TAB 1: CHATS
+           ============================================================ -->
+      <section class="tab-view active" id="viewChats">
+        <header class="top-bar">
+          <div class="top-title">tahengram</div>
+          <div class="top-actions">
+            <button class="icon-btn" id="chatsSearchToggle" title="Поиск">🔍</button>
+            <button class="icon-btn" id="chatsMoreBtn" title="Меню">⋮</button>
+          </div>
+        </header>
+        <div class="search-box">
+          <input type="text" class="search-in" id="chatSearch" placeholder="Поиск чатов" />
+        </div>
+        <div class="folder-tabs">
+          <button class="folder-tab active" data-folder="all">💬 Все чаты</button>
+          <button class="folder-tab" data-folder="music">♪ Музыки <span class="folder-badge" id="musicCountBadge">4</span></button>
+        </div>
+        <div class="scroll-y" style="flex:1;" id="chatList"></div>
+      </section>
+
+      <!-- ============================================================
+           TAB 2: SETTINGS
+           ============================================================ -->
+      <section class="tab-view scroll-y" id="viewSettings">
+        <header class="top-bar">
+          <button class="icon-btn" id="setQrBtn" title="QR">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v4h-4v-2h2v-2zm-4 2h2v2h-2v-2z"/></svg>
+          </button>
+          <div class="top-title">Настройки</div>
+          <div class="top-actions">
+            <button class="icon-btn" id="setSearchBtn" title="Поиск">🔍</button>
+            <button class="icon-btn" id="setMoreBtn" title="Темы">⋮</button>
+          </div>
+        </header>
+
+        <div class="prof-hub-hero">
+          <div class="cam-badge" id="setAvatarBadge">
+            <span class="cam-dot">📷</span>
+          </div>
+          <div style="margin-top:10px;font-size:22px;font-weight:800;" id="setNameTxt">Эйфория</div>
+          <div style="font-size:13.5px;color:var(--text-sec);" id="setHandleTxt">@Twilikst</div>
+        </div>
+
+        <div class="set-group">
+          <button class="set-row" id="openThemeSheetBtn">
+            <span class="set-left"><span class="set-ico">✈</span>Настройки tahengram (OLED / Снег)</span>
+            <span style="color:var(--accent);font-size:12px;font-weight:700;" id="curThemeLbl">OLED</span>
+          </button>
+        </div>
+
+        <div class="set-group">
+          <button class="set-row" id="openAccountBtn"><span class="set-left"><span class="set-ico">👤</span>Аккаунт</span></button>
+          <button class="set-row" id="openThemeSheetBtn2"><span class="set-left"><span class="set-ico">💬</span>Настройки чатов</span></button>
+          <button class="set-row" data-toast="Конфиденциальность: все видят"><span class="set-left"><span class="set-ico">🔑</span>Конфиденциальность</span></button>
+          <button class="set-row" id="toggleSoundRow"><span class="set-left"><span class="set-ico">🔊</span>Уведомления</span><span id="soundStateLbl" style="color:var(--accent);font-size:12.5px;">Вкл</span></button>
+          <button class="set-row" data-toast="Кэш: 12.4 МБ"><span class="set-left"><span class="set-ico">◔</span>Данные и память</span></button>
+          <button class="set-row" id="goChatsFromSet"><span class="set-left"><span class="set-ico">📁</span>Папки с чатами</span></button>
+          <button class="set-row" data-toast="Активных устройств: 2"><span class="set-left"><span class="set-ico">💻</span>Устройства</span><span style="color:var(--accent);font-weight:700;">2</span></button>
+          <button class="set-row" data-toast="Энергосбережение: авто"><span class="set-left"><span class="set-ico">🔋</span>Энергосбережение</span></button>
+          <button class="set-row" data-toast="Язык: Русский"><span class="set-left"><span class="set-ico">🌐</span>Язык</span><span style="color:var(--accent);">Русский</span></button>
+        </div>
+
+        <div class="set-group">
+          <button class="set-row" id="openMoneyBtn"><span class="set-left"><span class="set-ico">💎</span>Деньги</span><span style="color:var(--accent);font-weight:700;" id="setMoneyLbl">0 GRAM</span></button>
+        </div>
+
+        <div class="set-group">
+          <button class="set-row" id="openPremiumBtn"><span class="set-left"><span class="set-ico">★</span>tahengram Premium</span></button>
+          <button class="set-row" id="openStarsBtn"><span class="set-left"><span class="set-ico">★</span>Звёзды tahengram</span><span style="color:#fbbf24;font-weight:700;" id="setStarsLbl">0 ⭐</span></button>
+          <button class="set-row" data-toast="tahengram для бизнеса"><span class="set-left"><span class="set-ico">🏪</span>tahengram для бизнеса</span></button>
+          <button class="set-row" id="openPlaylistFromSet"><span class="set-left"><span class="set-ico">🎵</span>Плейлист и MP3</span></button>
+        </div>
+
+        <div class="set-sec-lbl">Помощь</div>
+        <div class="set-group">
+          <button class="set-row" data-toast="Поддержка @tagenup"><span class="set-left"><span class="set-ico">💬</span>Задать вопрос</span></button>
+          <button class="set-row" data-toast="FAQ tahengram"><span class="set-left"><span class="set-ico">?</span>Вопросы о tahengram</span></button>
+          <button class="set-row" data-toast="OLED + MP3 + NFT-подарки"><span class="set-left"><span class="set-ico">💡</span>Возможности tahengram</span></button>
+          <button class="set-row" data-toast="Политика конфиденциальности"><span class="set-left"><span class="set-ico">🛡</span>Политика конфиденциальности</span></button>
+        </div>
+        <div class="version-note" id="verNote">tahengram 13.1.1 (72379)</div>
+      </section>
+
+      <!-- ============================================================
+           TAB 3: PROFILE
+           ============================================================ -->
+      <section class="tab-view scroll-y" id="viewProfile">
+        <div class="profile-aura" id="profileAura"></div>
+        <header class="top-bar">
+          <button class="icon-btn" id="profQrBtn" title="QR">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v4h-4v-2h2v-2zm-4 2h2v2h-2v-2z"/></svg>
+          </button>
+          <button class="icon-btn" id="profMoreBtn" title="Меню профиля">⋮</button>
+        </header>
+
+        <div class="dropdown-menu" id="profDropdown">
+          <button class="drop-item accent" id="menuPremSettings">👑 Настройки Premium</button>
+          <button class="drop-item" id="menuEditName">@ Изменить имя</button>
+          <button class="drop-item" id="menuCopyLink">🔗 Копировать ссылку</button>
+          <button class="drop-item" id="menuPlaylist">🎵 Плейлист (MP3)</button>
+        </div>
+
+        <div class="profile-hero">
+          <div class="profile-av-lg" id="profAvLg" title="Загрузить фото"></div>
+          <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
+          <div class="profile-name" id="profNameLg">Эйфория</div>
+          <div class="profile-status"><span class="shield-1">1</span> в сети</div>
+
+          <div class="profile-3btns">
+            <button class="p-btn" id="btnPickAvatar">📷 Выбрать фото</button>
+            <button class="p-btn" id="btnEditAccount">✏️ Изменить</button>
+            <button class="p-btn" id="btnGoSet">⚙️ Настройки</button>
+          </div>
+
+          <button class="bal-chip" id="profBalChip">
+            Баланс: <span style="color:var(--accent);">💎</span> <span id="profBalNum">0</span> ›
+          </button>
+        </div>
+
+        <div class="music-banner" id="profMusicBanner">
+          <div class="music-cov" id="profMusicCov">
+            🌹
+            <div class="music-cov-play" id="profMusicPlayIcon">▶</div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="bannerTitle">let me bleed</div>
+            <div style="font-size:13px;opacity:0.9;" id="bannerArtist">Lil Peep &amp; Nedarb</div>
+            <div style="font-size:11.5px;opacity:0.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="bannerAlbum">Come Over When You're Sober, Pt. 1</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-row">
+            <div>
+              <div class="info-val" id="profBio"></div>
+              <div class="info-lbl">О себе</div>
+            </div>
+          </div>
+          <div class="info-row" id="profCopyUser" style="cursor:pointer;">
+            <div>
+              <div class="info-val" id="profUser">@Twilikst</div>
+              <div class="info-lbl">Имя пользователя</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div>
+              <div class="info-val" id="profPhone">+1 (314) 986-2890</div>
+              <div class="info-lbl">DC1, Miami FL, USA</div>
+            </div>
+            <button class="icon-btn" style="color:var(--accent);" id="profCalBtn">📅</button>
+          </div>
+        </div>
+
+        <div class="pub-tabs">
+          <button class="pub-tab active" data-pub="posts">Публикации</button>
+          <button class="pub-tab" data-pub="archive">Архив публикаций</button>
+        </div>
+        <div class="gifts-grid" id="profGiftsGrid"></div>
+      </section>
+
+      <!-- ============================================================
+           MINI-PLAYER & 3-ITEM BOTTOM NAV
+           ============================================================ -->
+      <div class="mini-player" id="miniPlayer">
+        <button class="icon-btn" id="miniPlayBtn" style="width:30px;height:30px;color:var(--accent);font-size:14px;">▶</button>
+        <div class="mini-title" id="miniTitle"><span>Lil Peep &amp; Nedarb</span> - let me bleed</div>
+        <button class="icon-btn" id="miniCloseBtn" style="width:28px;height:28px;font-size:14px;">✕</button>
+        <div class="mini-prog" id="miniProg"></div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-nav="viewChats">
+          <span style="font-size:19px;">💬</span>
+          <span>Чаты</span>
+        </button>
+        <button class="nav-item" data-nav="viewSettings">
+          <span style="font-size:19px;">⚙️</span>
+          <span>Настройки</span>
+        </button>
+        <button class="nav-item" data-nav="viewProfile">
+          <span class="nav-av" id="navAvatar">Э</span>
+          <span>Профиль</span>
+        </button>
+      </nav>
+
+      <!-- ============================================================
+           FULLSCREEN CHAT (OLED + SNOW TREES + GARLANDS + CENTER GIFTS)
+           ============================================================ -->
+      <div class="chat-screen" id="chatScreen">
+        <div class="snow-trees" aria-hidden="true">
+          <svg style="position:absolute;left:4%;bottom:66px;width:105px;opacity:0.32;" viewBox="0 0 100 130">
+            <polygon points="50,8 20,52 80,52" fill="#2d4f4a"/><polygon points="50,34 14,82 86,82" fill="#223e3c"/><polygon points="50,62 8,112 92,112" fill="#1a3031"/><rect x="43" y="112" width="14" height="16" fill="#4b3621"/><circle cx="50" cy="8" r="5" fill="#ffd166"/>
+          </svg>
+          <svg style="position:absolute;right:5%;bottom:66px;width:125px;opacity:0.32;" viewBox="0 0 100 130">
+            <polygon points="50,6 22,48 78,48" fill="#2e5266"/><polygon points="50,30 15,78 85,78" fill="#234054"/><polygon points="50,58 7,112 93,112" fill="#1b3142"/><rect x="43" y="112" width="14" height="16" fill="#4a3728"/><circle cx="50" cy="6" r="5" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <header class="top-bar" style="background:rgba(8,10,9,0.92);border-bottom:1px solid var(--border);">
+          <button class="icon-btn" id="chatBack">←</button>
+          <div class="av" id="chatAv" style="width:36px;height:36px;font-size:14px;"></div>
+          <div style="flex:1;min-width:0;cursor:pointer;" id="chatHeaderOpen">
+            <div style="font-size:15px;font-weight:700;" id="chatTitle"></div>
+            <div style="font-size:11.5px;color:var(--accent);" id="chatSub">в сети · двойной тап ❤️</div>
+          </div>
+          <button class="icon-btn" id="chatGiftBtn" title="Отправить NFT подарок">🎁</button>
+        </header>
+        <div class="garland-top" id="garlandTop"></div>
+        <div class="feed scroll-y" id="msgFeed"></div>
+        <div class="reply-bar" id="replyBar">
+          <div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="replyText"></div>
+          <button class="icon-btn" id="cancelReplyBtn" style="width:28px;height:28px;font-size:14px;">✕</button>
+        </div>
+        <form class="composer" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Сообщение..." autocomplete="off" />
+          <button type="submit" class="send-btn">➤</button>
+        </form>
+      </div>
+
+      <!-- ============================================================
+           SUB-SCREEN: ACCOUNT
+           ============================================================ -->
+      <div class="sub-screen scroll-y" id="subAccount">
+        <header class="top-bar">
+          <button class="icon-btn" data-close-sub="subAccount">←</button>
+          <div class="top-title">Аккаунт</div>
+          <button class="icon-btn" id="saveAccBtn" style="color:var(--accent);font-weight:800;">✓</button>
+        </header>
+        <div class="set-sec-lbl">Ваше имя</div>
+        <div class="set-group" style="padding:10px 14px;">
+          <input class="field-in" id="accFirst" placeholder="Имя" />
+          <input class="field-in" id="accLast" placeholder="Фамилия" />
+        </div>
+        <div class="set-group" style="padding:10px 14px;">
+          <textarea class="field-in" id="accBio" rows="3" style="resize:none;" placeholder="О себе"></textarea>
+        </div>
+        <div class="set-sec-lbl">Информация о Вас</div>
+        <div class="set-group">
+          <div class="set-row"><span class="set-left"><span class="set-ico">📞</span><input id="accPhone" style="background:none;border:none;color:var(--text);font-size:15px;outline:none;width:100%;" /></span></div>
+          <div class="set-row"><span class="set-left"><span class="set-ico">@</span><input id="accUser" style="background:none;border:none;color:var(--text);font-size:15px;outline:none;width:100%;" /></span></div>
+        </div>
+        <div class="set-group">
+          <button class="set-row" style="color:var(--danger);" id="resetAllBtn"><span class="set-left"><span class="set-ico" style="background:var(--danger);color:#fff;">↪</span>Выход / Сброс</span></button>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SUB-SCREEN: STARS
+           ============================================================ -->
+      <div class="sub-screen scroll-y" id="subStars">
+        <header class="top-bar">
+          <button class="icon-btn" data-close-sub="subStars">←</button>
+          <div class="top-title">Звёзды tahengram</div>
+          <div style="width:38px;"></div>
+        </header>
+        <div class="star-hero">
+          <div class="star-big">⭐</div>
+          <h2 style="font-size:22px;font-weight:800;margin-top:6px;">Звёзды tahengram</h2>
+          <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">Нужны для подарков, Premium и кастомизации.</p>
+          <div class="set-group" style="margin:14px 0 0;padding:18px;">
+            <div style="font-size:36px;font-weight:800;">⭐ <span id="starsBigNum">0</span></div>
+            <div style="font-size:12.5px;color:var(--text-sec);">Ваш баланс</div>
+            <div class="pill-action-row">
+              <button class="pill-mint" id="starsTopupBtn">+ Пополнить</button>
+              <button class="pill-mint" data-toast="Статистика обновлена">📊 Статистика</button>
+            </div>
+          </div>
+        </div>
+        <div class="pub-tabs">
+          <button class="pub-tab active" data-tx="all">Все операции</button>
+          <button class="pub-tab" data-tx="in">Зачисления</button>
+          <button class="pub-tab" data-tx="out">Списания</button>
+        </div>
+        <div class="set-group" id="txHistoryList"></div>
+      </div>
+
+      <!-- ============================================================
+           SUB-SCREEN: MONEY 3D GRAM CARD
+           ============================================================ -->
+      <div class="sub-screen" id="subMoney">
+        <header class="top-bar">
+          <button class="icon-btn" data-close-sub="subMoney">←</button>
+          <div class="top-title">Деньги</div>
+          <div style="width:38px;"></div>
+        </header>
+        <p style="text-align:center;color:var(--text-sec);font-size:13.5px;padding:6px 24px;">Ваш баланс — открытая информация в силу прозрачности блокчейна.</p>
+        <div class="card-3d-wrap">
+          <div class="card-3d" id="gramCard3d">
+            <div class="card-serial">UQDG 6J6H 6QZD -XMJ 30KY UPL8</div>
+            <div style="font-size:28px;font-weight:800;">💎 <span id="gramCardNum">0</span> GRAM</div>
+            <div class="card-chip"><span></span><span></span><span></span><span></span></div>
+            <div>
+              <div style="font-size:15px;opacity:0.9;" id="gramUsd">$0.00</div>
+              <div style="font-size:15px;font-weight:800;letter-spacing:1.2px;margin-top:6px;" id="gramOwner">ЭЙФОРИЯ</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin:auto 18px 8px;">
+          <button class="pill-mint" style="width:100%;padding:14px;" id="gramTopupBtn">Пополнить карту (+500 GRAM)</button>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SUB-SCREEN: PREMIUM
+           ============================================================ -->
+      <div class="sub-screen scroll-y" id="subPremium">
+        <header class="top-bar">
+          <button class="icon-btn" data-close-sub="subPremium">←</button>
+          <div class="top-title">tahengram Premium</div>
+          <div style="width:38px;"></div>
+        </header>
+        <div class="star-hero">
+          <div class="star-big" style="filter:drop-shadow(0 0 28px #fff);">✦</div>
+          <h2 style="font-size:23px;font-weight:800;">tahengram Premium</h2>
+          <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">Авторские SVG-иконки, цвет профиля и OLED-фишки.</p>
+        </div>
+        <div class="set-group" style="padding:4px 0;">
+          <div class="set-row" id="planAnnual"><span>✅ Ежегодно <span style="background:var(--accent);color:var(--accent-ink);padding:2px 7px;border-radius:8px;font-size:11px;font-weight:800;">-39%</span></span><strong>250 💎</strong></div>
+          <div class="set-row" id="planMonthly"><span>○ Ежемесячно</span><strong>500 💎</strong></div>
+        </div>
+        <div style="padding:6px 14px 12px;">
+          <button class="pill-mint" style="width:100%;padding:14px;" id="activatePremBtn">Подключить за 250 💎</button>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SUB-SCREEN: PLAYLIST (REAL MP3/M4A + SEARCH)
+           ============================================================ -->
+      <div class="sub-screen" id="subPlaylist">
+        <header class="top-bar">
+          <button class="icon-btn" data-close-sub="subPlaylist">←</button>
+          <div class="top-title">Ваш плейлист</div>
+          <div class="top-actions">
+            <button class="icon-btn" id="uploadMp3Btn" title="Загрузить MP3/M4A">＋</button>
+            <button class="icon-btn" id="playlistSearchToggle" title="Поиск треков">🔍</button>
+            <input type="file" id="mp3FileInput" accept="audio/*" multiple style="display:none;" />
+          </div>
+        </header>
+        <div class="search-box" id="playlistSearchWrap" style="display:none;">
+          <input type="text" class="search-in" id="playlistSearch" placeholder="Поиск по трекам..." />
+        </div>
+        <div class="scroll-y" style="flex:1;" id="playlistRows"></div>
+        <div class="player-dock">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="dockTitle">let me bleed</div>
+              <div style="font-size:12.5px;color:var(--text-sec);" id="dockArtist">Lil Peep &amp; Nedarb</div>
+            </div>
+            <span style="font-size:11.5px;color:var(--accent);margin-left:8px;" id="dockTime">0:00 / 3:38</span>
+          </div>
+          <input type="range" class="seek-bar" id="seekBar" min="0" max="100" value="0" />
+          <div class="player-ctrls">
+            <button class="icon-btn" id="repeatTrackBtn" title="Повтор">🔁</button>
+            <button class="icon-btn" id="prevTrackBtn">⏮</button>
+            <button class="send-btn" id="dockPlayBtn" style="width:48px;height:48px;">▶</button>
+            <button class="icon-btn" id="nextTrackBtn">⏭</button>
+            <button class="icon-btn" id="likeTrackBtn" title="В избранное">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           MODALS: PREMIUM CUSTOMIZATION, THEMES, TOPUP, NFT GIFT, INSPECT
+           ============================================================ -->
+      <div class="modal-bg" id="premCustomModal">
+        <div class="modal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>👑 Настройки Premium</h3>
+            <button class="icon-btn" data-close-modal="premCustomModal">✕</button>
+          </div>
+          <label class="field-lbl">Авторская SVG-иконка у имени</label>
+          <div class="icon-row" id="svgIconRow"></div>
+          <label class="field-lbl">Цвет профиля и свечения</label>
+          <div class="color-row" id="profileColorRow"></div>
+          <label class="field-lbl">Цвет музыкального баннера</label>
+          <div class="color-row" id="bannerColorRow"></div>
+          <button class="btn-primary" data-close-modal="premCustomModal">Готово</button>
+        </div>
+      </div>
+
+      <div class="modal-bg" id="themeModal">
+        <div class="modal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>OLED Темы tahengram</h3>
+            <button class="icon-btn" data-close-modal="themeModal">✕</button>
+          </div>
+          <div id="themeList"></div>
+        </div>
+      </div>
+
+      <div class="modal-bg" id="topupModal">
+        <div class="modal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>💎 Пополнить баланс</h3>
+            <button class="icon-btn" data-close-modal="topupModal">✕</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;">
+            <button class="pill-mint" data-topup="100">+100</button>
+            <button class="pill-mint" data-topup="500">+500</button>
+            <button class="pill-mint" data-topup="1000">+1000</button>
+          </div>
+          <input class="field-in" type="number" id="customTopup" placeholder="Своя сумма..." />
+          <button class="btn-primary" id="applyCustomTopup">Зачислить</button>
+        </div>
+      </div>
+
+      <div class="modal-bg" id="giftModal">
+        <div class="modal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>🎁 Подарок</h3>
+            <button class="icon-btn" data-close-modal="giftModal">✕</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;" id="giftChoices"></div>
+          <div class="roll-prev" id="rollPrev"></div>
+          <div class="roll-reels" id="rollReels"></div>
+          <button class="btn-primary ghost" id="rollBtn" type="button">🎲 Крутить заново</button>
+          <input type="hidden" id="giftEdition"><input type="hidden" id="giftModel"><input type="hidden" id="giftBackdrop"><input type="hidden" id="giftPattern">
+          <input class="field-in" id="giftCaption" placeholder="Подпись к подарку (необязательно)..." />
+          <button class="btn-primary" id="sendCenterGiftBtn">Отправить подарок</button>
+        </div>
+      </div>
+
+      <div class="modal-bg" id="giftInspectModal">
+        <div class="modal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 id="inspectTitle">Коллекционный подарок</h3>
+            <button class="icon-btn" data-close-modal="giftInspectModal">✕</button>
+          </div>
+          <div id="inspectBody" style="margin-top:10px;"></div>
+          <label class="field-lbl">Передать новому владельцу</label>
+          <input class="field-in" id="transferOwnerInput" placeholder="Например: Tgweb #fabut" />
+          <button class="btn-primary" id="transferGiftBtn">Передать подарок</button>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+
+  <script src="sync.js"></script>
+  <script src="themes.js"></script>
+  <script src="gift-icons.js"></script>
+  <script src="gifts.js"></script>
+  <script>
+    // Сначала подтягиваем состояние с сервера (максимум 2.5 с), потом стартует app.js
+    Promise.race([TG_SYNC.boot(), new Promise(r => setTimeout(() => r(null), 2500))]).then(s => {
+      window.TG_BOOT = s;
+      const a = document.createElement('script'); a.src = 'app.js'; document.body.appendChild(a);
+    });
+  </script>
+</body>
+</html>
