@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tahengram
+    runtime: node
+    plan: free            # на free файловая система стирается при каждом рестарте/деплое (см. README)
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_TOKEN
+        generateValue: true     # токен для /api/admin/backup и /restore, посмотри его в Render → Environment
+      - key: CORS_ORIGIN
+        value: "*"
+    # Чтобы база и загрузки переживали рестарты: поставь plan: starter и раскомментируй диск + DATA_DIR.
+    #   - key: DATA_DIR
+    #     value: /var/data
+    # disk:
+    #   name: tahengram-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
