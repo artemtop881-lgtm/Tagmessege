@@ -1,0 +1,15 @@
+{
+  "format": "tagtheme",
+  "name": "Вишня",
+  "base": "dark",
+  "vars": {
+    "--bg-app": "#160b12",
+    "--bg-card": "#24121d",
+    "--bg-card-2": "#331a29",
+    "--bg-bubble-in": "#2a1622",
+    "--bg-bubble-out": "#8b1f4b",
+    "--accent": "#ff6b9a",
+    "--accent-strong": "#e11d62",
+    "--accent-ink": "#3b0518"
+  }
+}
