@@ -1,0 +1,38 @@
+/* iOS 27.3 Liquid Glass theme for tagengram */
+:root {
+  --ios27-bg: #05060a;
+  --ios27-surface: rgba(22, 24, 32, 0.72);
+  --ios27-surface-elev: rgba(34, 38, 52, 0.82);
+  --ios27-border: rgba(255, 255, 255, 0.14);
+  --ios27-accent: #0a84ff;
+  --ios27-text: #f5f7fb;
+  --ios27-muted: rgba(235, 240, 255, 0.62);
+}
+body[data-theme="ios27"],
+.theme-ios27 {
+  background: radial-gradient(circle at 20% 0%, rgba(10, 132, 255, 0.22), transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(120, 119, 198, 0.18), transparent 40%),
+              var(--ios27-bg) !important;
+  color: var(--ios27-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+}
+.theme-ios27 .card,
+.theme-ios27 .panel,
+.theme-ios27 .modal-card,
+.theme-ios27 .sheet,
+.theme-ios27 .top-bar,
+.theme-ios27 .bottom-bar {
+  background: var(--ios27-surface) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--ios27-border) !important;
+  border-radius: 22px;
+}
+.theme-ios27 button.primary,
+.theme-ios27 .btn-primary,
+.theme-ios27 .cta-btn {
+  background: linear-gradient(180deg, #2997ff 0%, #0a84ff 100%) !important;
+  color: #fff !important;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(10, 132, 255, 0.35);
+}
