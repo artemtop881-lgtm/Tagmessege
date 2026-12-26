@@ -1,0 +1,9 @@
+/* Тема tagengram: dark */
+[data-theme="dark"] {
+  --bg-app: #17181c; --bg-card: #1f2127; --bg-card-2: #292c34; --bg-nav: rgba(31,33,39,.95);
+  --bg-pill: rgba(125,211,252,.18); --bg-bubble-in: #23262d; --bg-bubble-out: #2b5278;
+  --accent: #7dd3fc; --accent-strong: #38bdf8; --accent-ink: #04202e; --accent-soft: rgba(125,211,252,.22);
+  --accent-glow: 0 0 22px rgba(125,211,252,.3); --text: #eef1f5; --text-sec: #9aa3ad; --text-muted: #646c75;
+  --border: rgba(255,255,255,.09); --wallpaper-dot: rgba(125,211,252,.05);
+}
+[data-theme="dark"] body, [data-theme="dark"] .stage { background: #0d0e11; }

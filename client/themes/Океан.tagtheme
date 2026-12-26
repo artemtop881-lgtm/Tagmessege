@@ -1,0 +1,15 @@
+{
+  "format": "tagtheme",
+  "name": "Океан",
+  "base": "dark",
+  "vars": {
+    "--bg-app": "#0b1620",
+    "--bg-card": "#122231",
+    "--bg-card-2": "#1a2f42",
+    "--bg-bubble-in": "#16293a",
+    "--bg-bubble-out": "#1f6f8b",
+    "--accent": "#4fd1c5",
+    "--accent-strong": "#38b2ac",
+    "--accent-ink": "#062b28"
+  }
+}
