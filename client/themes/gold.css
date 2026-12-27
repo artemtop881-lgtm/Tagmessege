@@ -1,8 +1,0 @@
-/* Тема tagengram: Золотая */
-[data-theme="gold"] {
-  --bg-app: #050402; --bg-card: #100d08; --bg-card-2: #1d170d; --bg-nav: rgba(14,11,7,.93); --bg-pill: rgba(230,195,109,.16);
-  --bg-bubble-in: #17130b; --bg-bubble-out: #4a3a17; --accent: #e6c36d; --accent-strong: #d6ad4c; --accent-ink: #3a2a05;
-  --accent-soft: rgba(230,195,109,.2); --accent-glow: 0 0 22px rgba(230,195,109,.3); --link: #e6c36d; --text: #f8f0dc;
-  --text-sec: #a99f88; --text-muted: #6f6754; --border: rgba(230,195,109,.11); --wallpaper-dot: rgba(230,195,109,.05);
-}
-[data-theme="gold"] body, [data-theme="gold"] .stage { background: #000; }
