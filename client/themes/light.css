@@ -1,0 +1,12 @@
+/* Тема tagengram: light */
+[data-theme="light"] {
+  --bg-app: #f4f6f8; --bg-card: #ffffff; --bg-card-2: #eceff3; --bg-nav: rgba(255,255,255,.94);
+  --bg-pill: rgba(22,163,74,.14); --bg-bubble-in: #ffffff; --bg-bubble-out: #d9f6df;
+  --accent: #16a34a; --accent-strong: #15803d; --accent-ink: #ffffff; --accent-soft: rgba(22,163,74,.16);
+  --accent-glow: 0 0 18px rgba(22,163,74,.22); --link: #1d6fd6; --text: #111827; --text-sec: #5b6572; --text-muted: #8c95a1;
+  --border: rgba(0,0,0,.09); --shadow-card: 0 6px 20px rgba(15,23,42,.1), inset 0 1px 0 #fff;
+  --shadow-bubble: 0 3px 10px rgba(15,23,42,.1); --wallpaper-dot: rgba(22,163,74,.06);
+}
+[data-theme="light"] body, [data-theme="light"] .stage { background: #dfe3e8; }
+[data-theme="light"] .mini-player { background: #fff; }
+[data-theme="light"] .status-bar, [data-theme="light"] .bat-box { color: #111827; }
